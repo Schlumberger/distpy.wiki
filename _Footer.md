@@ -1,1 +1,1 @@
-# distpy - A python module for Distributed Acoustic Sensing (DAS)
+## distpy - A python module for Distributed Acoustic Sensing (DAS)
