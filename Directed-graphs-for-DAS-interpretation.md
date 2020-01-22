@@ -4,6 +4,13 @@ In **distpy** the general model involves digestion to multiple data blocks. Each
 For example, if we have  _n_ data-chunks ingested from the store and want _m_ interpretation results we will have a graph:
 ![General graph for n-seconds and m-output interpretations](https://github.com/Schlumberger/distpy/blob/master/docs/overview.svg)
 
+This rather complicated n-by-m interaction is broken down in **distpy** into the following generic steps:
+1. Ingest (a few very large files to _n_ **numpy** 2D array files, each containing 1-second of data)
+2. Strainrate-to-Summary (for each of the _n_ files, perform a directed graph signal processing flow, resulting in _n_ times _m_ results)
+3. Ingest (Amalgamate all _n_ results for each result type, resulting in _m_ output files)
+
+
+
 ## The description of processing flows as a graph
 Consider the following steps, which would correspond to a basic event detector:
 0. Load data 
