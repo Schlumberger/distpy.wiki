@@ -19,3 +19,10 @@ In a **distpy** command configuration file, you will see something like:
 ]
 }
 ```
+
+This is the example we saw discussed in the DESCRIPTION OF JSON CONFIGURATIONS_LINK. 
+The first 3 items are of interest to us now.
+`"document" : 1,`
+informs **distpy** that we want to write documentation corresponding to this workflow, rather than bulk processing lots of data chunks. 
+
+When this mode is selected, a [LaTeX](https://www.latex-project.org/) document is generated which can be used as a Technical Appendix, outlining the keywords in the workflow and all their attributes. Additionally a dot language graph is generated corresponding to the flow.
