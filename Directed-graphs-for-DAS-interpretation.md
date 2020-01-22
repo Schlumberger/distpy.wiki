@@ -7,7 +7,7 @@ For example, if we have  _n_ data-chunks ingested from the store and want _m_ in
 This rather complicated n-by-m interaction is broken down in **distpy** into the following generic steps:
 1. **Ingest** (a few very large files to _n_ **numpy** 2D array files, each containing 1-second of data)
 2. **Strainrate-to-Summary** (for each of the _n_ files, perform a directed graph signal processing flow, resulting in _n_ times _m_ results)
-3. **Ingest** (Amalgamate all _n_ results for each result type, resulting in _m_ output files)
+3. **Egest** (Amalgamate all _n_ results for each result type, resulting in _m_ output files)
 
 This makes **distpy** potentially quite storage-hungry during processing (i.e. temporary storage), but this does enable the problem to be treated as up to _n_-way parallel, so with elastic compute the processing can be completed very quickly even for huge datasets. 
 
