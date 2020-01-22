@@ -36,4 +36,4 @@ rms_from_fft_3 -> write_witsml_9
 The system can be run in DOCUMENTATION_link mode, and in this case the [dot language](https://www.graphviz.org/doc/info/lang.html) is used to generate a graph, which can be used by software such as [GraphViz](https://www.graphviz.org/).
 
 The example below shows a rendering of the processing flow described above  
-![Example auto-generated graph](https://github.com/Schlumberger/distpy/blob/master/docs/example_dot.png)
+![Example auto-generated graph](https://github.com/Schlumberger/distpy/blob/master/docs/config.svg)
