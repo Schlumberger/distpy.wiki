@@ -21,25 +21,16 @@ The following [dot language](https://www.graphviz.org/doc/info/lang.html) descri
 digraph G {
 load_data_0 -> fft_1
 load_data_0 -> thumbnail_2
+fft_1 -> rms_from_fft_3
+load_data_0 -> butter_4
+butter_4 -> thumbnail_5
+butter_4 -> sta_lta_6
+sta_lta_6 -> thumbnail_7
+sta_lta_6 -> peak_to_peak_8
+peak_to_peak_8 -> write_witsml_9
+rms_from_fft_3 -> write_witsml_9
+}
 ```
-
-`fft_1 -> rms_from_fft_3`
-
-`load_data_0 -> butter_4`
-
-`butter_4 -> thumbnail_5`
-
-`butter_4 -> sta_lta_6`
-
-`sta_lta_6 -> thumbnail_7`
-
-`sta_lta_6 -> peak_to_peak_8`
-
-`peak_to_peak_8 -> write_witsml_9`
-
-`rms_from_fft_3 -> write_witsml_9`
-
-`}`
 
 ### Auto-generated pictures of processing flows
 The system can be run in DOCUMENTATION_link mode, and in this case the [dot language](https://www.graphviz.org/doc/info/lang.html) is used to generate a graph, which can be used by software such as [GraphViz](https://www.graphviz.org/).
