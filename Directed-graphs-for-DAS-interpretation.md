@@ -9,7 +9,7 @@ This rather complicated n-by-m interaction is broken down in **distpy** into the
 2. **Strainrate-to-Summary** (for each of the _n_ files, perform a directed graph signal processing flow, resulting in _n_ times _m_ results)
 3. **Egest** (Amalgamate all _n_ results for each result type, resulting in _m_ output files)
 
-This makes **distpy** potentially quite storage-hungry during processing (i.e. temporary storage), but this does enable the problem to be treated as up to _n_-way parallel, so with elastic compute the processing can be completed very quickly even for huge datasets. 
+This makes **distpy** potentially quite storage-hungry during processing (i.e. temporary storage), but does enable the problem to be treated as up to _n_-way parallel, so with elastic compute the processing can be completed very quickly even for huge datasets. 
 
 The **strainrate-to-summary** step is captured as a sub-graph, and that sub-graph is identical across all the _n_ datablocks. In **distpy** this sub-graph is captured separately in a JSON file, so the code can go to data (e.g. a push to the Edge for real-time processing and ony the _m_ outputs served back), or the data can come to the code (e.g. upload to Cloud cold storage, followed by up to _n_-way parallel processing).
 
