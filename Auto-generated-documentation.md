@@ -1,0 +1,20 @@
+# Automatic documentation of workflows
+In a **distpy** command configuration file, you will see something like:
+```
+{
+"document" : 1,
+"name" : "Event detection v1",
+"description" : "Low pass to look at the seismic (below 200 Hz) data, take the envelope of the data, apply STA-LTA and then pick using peak_to_peak.",
+"command_list" :
+[ { "name" : "fft",            "uid" :  1, "in_uid" :  0 },
+ { "name" : "thumbnail",      "uid" :  2, "in_uid" :  0, "directory_out" : "orig_png", "clip_level" : 0.1 },
+ { "name" : "rms_from_fft",   "uid" :  3, "in_uid" :  1, "low_freq" : 0, "high_freq" : -1 },
+ { "name" : "butter",         "uid" :  4, "in_uid" :  0, "freq" : 200, "order" : 5, "type" : "lowpass"},
+ { "name" : "thumbnail",      "uid" :  5, "in_uid" :  4, "directory_out" : "filtered_png", "format" : "png", "clip_level" : 0.01 },
+ { "name" : "sta_lta",        "uid" :  6, "in_uid" :  4, "sta" : 10, "lta" : 50},
+ { "name" : "thumbnail",      "uid" :  7, "in_uid" :  6, "directory_out" : "events_png", "format" : "png", "clip_level" : 0.2 },
+ { "name" : "peak_to_peak",   "uid" :  8, "in_uid" :  6, "window_length" : 100},
+ { "name" : "write_witsml",   "uid" :  9, "in_uid" :  8, "directory_out" : "p2p", "low_freq" : [0], "high_freq" : [1],  "gather_uids" : [3], "data_style" : "p2p" }
+]
+}
+```
