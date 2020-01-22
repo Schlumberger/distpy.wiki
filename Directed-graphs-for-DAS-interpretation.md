@@ -1,5 +1,8 @@
 # The distpy model of interpretation flow
-In **distpy** the general model involves digestion to multiple data blocks. Each block is processed by the same interpretation graph. The results are further processed and plotted and multiple entities.
+In **distpy** the general model involves digestion to multiple data blocks. Each block is processed by the same interpretation graph. The results are further processed and plotted as multiple entities.
+
+For example, if we have  _n_ data-chunks ingested from the store and want _m_ interpretation results we will have a graph:
+![General graph for n-seconds and m-output interpretations](https://github.com/Schlumberger/distpy/blob/master/docs/overview.svg)
 
 ## The description of processing flows as a graph
 Consider the following steps, which would correspond to a basic event detector:
