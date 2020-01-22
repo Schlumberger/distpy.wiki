@@ -6,7 +6,8 @@ In a **distpy** command configuration file, you will see something like:
 "name" : "Event detection v1",
 "description" : "Low pass to look at the seismic (below 200 Hz) data, take the envelope of the data, apply STA-LTA and then pick using peak_to_peak.",
 "command_list" :
-[ { "name" : "fft",            "uid" :  1, "in_uid" :  0 },
+[ 
+ { "name" : "fft",            "uid" :  1, "in_uid" :  0 },
  { "name" : "thumbnail",      "uid" :  2, "in_uid" :  0, "directory_out" : "orig_png", "clip_level" : 0.1 },
  { "name" : "rms_from_fft",   "uid" :  3, "in_uid" :  1, "low_freq" : 0, "high_freq" : -1 },
  { "name" : "butter",         "uid" :  4, "in_uid" :  0, "freq" : 200, "order" : 5, "type" : "lowpass"},
