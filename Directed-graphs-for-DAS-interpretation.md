@@ -2,15 +2,35 @@
 In **distpy** the general model involves digestion to multiple data blocks. Each block is processed by the same interpretation graph. The results are further processed and plotted and multiple entities.
 
 ## The description of processing flows as a graph
-Consider the following steps:
+Consider the following steps, which would correspond to a basic event detector:
 0. Load data 
 1. Perform an FFT so that we have (x,f) domain data
 2. Print a quicklook thumbnail image of the originally loaded data
-3. 
- 
+3. Calculate the RMS at each depth as an output (commonly called Band-00)
+4. Apply a Butterworth filter to the original data to dampen the high frequencies
+5. Print a quicklook thumbnail image of the result from 4 
+6. Apply and STA/LTA transform to the result from 4 so that even onsets are highlighted
+7. Print a quicklook thumbnail of the result from 6
+8. Auto-pick the events by calculating the maximum peak-to-peak variation in a running time window, making an EventIndicator
+9. Write out both Band-00 and the EventIndicator to WITSML
 
-## Auto-generated pictures of processing flows
+
+The following [dot language](https://www.graphviz.org/doc/info/lang.html) description captures the relationships
+`digraph G {
+load_data_0 -> fft_1
+load_data_0 -> thumbnail_2
+fft_1 -> rms_from_fft_3
+load_data_0 -> butter_4
+butter_4 -> thumbnail_5
+butter_4 -> sta_lta_6
+sta_lta_6 -> thumbnail_7
+sta_lta_6 -> peak_to_peak_8
+peak_to_peak_8 -> write_witsml_9
+rms_from_fft_3 -> write_witsml_9
+}`
+
+### Auto-generated pictures of processing flows
 The system can be run in DOCUMENTATION_link mode, and in this case the [dot language](https://www.graphviz.org/doc/info/lang.html) is used to generate a graph, which can be used by software such as [GraphViz](https://www.graphviz.org/).
 
-The example below shows  
+The example below shows a rendering of the processing flow described above  
 ![Example auto-generated graph](https://github.com/Schlumberger/distpy/blob/master/docs/example_dot.png)
