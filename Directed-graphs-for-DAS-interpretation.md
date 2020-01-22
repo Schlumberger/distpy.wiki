@@ -13,7 +13,7 @@ This makes **distpy** potentially quite storage-hungry during processing (i.e. t
 
 The **strainrate-to-summary** step is captured as a sub-graph, and that sub-graph is identical across all the _n_ datablocks. In **distpy** this sub-graph is captured separately in a JSON file, so the code can go to data (e.g. a push to the Edge for real-time processing and ony the _m_ outputs served back), or the data can come to the code (e.g. upload to Cloud cold storage, followed by up to _n_-way parallel processing).
 
-## The description of processing flows as a graph
+## The description of strainrate-to-summary flows as a graph
 Consider the following steps, which would correspond to a basic event detector:
 0. Load data 
 1. Perform an FFT so that we have (x,f) domain data
