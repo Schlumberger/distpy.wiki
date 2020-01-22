@@ -16,29 +16,30 @@ Consider the following steps, which would correspond to a basic event detector:
 
 
 The following [dot language](https://www.graphviz.org/doc/info/lang.html) description captures the relationships
-`digraph G {
 
-load_data_0 -> fft_1
+`digraph G {`
 
-load_data_0 -> thumbnail_2
+`load_data_0 -> fft_1`
 
-fft_1 -> rms_from_fft_3
+`load_data_0 -> thumbnail_2`
 
-load_data_0 -> butter_4
+`fft_1 -> rms_from_fft_3`
 
-butter_4 -> thumbnail_5
+`load_data_0 -> butter_4`
 
-butter_4 -> sta_lta_6
+`butter_4 -> thumbnail_5`
 
-sta_lta_6 -> thumbnail_7
+`butter_4 -> sta_lta_6`
 
-sta_lta_6 -> peak_to_peak_8
+`sta_lta_6 -> thumbnail_7`
 
-peak_to_peak_8 -> write_witsml_9
+`sta_lta_6 -> peak_to_peak_8`
 
-rms_from_fft_3 -> write_witsml_9
+`peak_to_peak_8 -> write_witsml_9`
 
-}`
+`rms_from_fft_3 -> write_witsml_9`
+
+`}`
 
 ### Auto-generated pictures of processing flows
 The system can be run in DOCUMENTATION_link mode, and in this case the [dot language](https://www.graphviz.org/doc/info/lang.html) is used to generate a graph, which can be used by software such as [GraphViz](https://www.graphviz.org/).
