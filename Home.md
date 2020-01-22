@@ -7,7 +7,11 @@ If you are new to **distpy** start by reading the [Basic Principles](https://git
 
 ## Installing distpy
 **distpy** is installed from packages at [pypi.org](https://pypi.org/project/distpy/) using pip install
+
 On Windows
+
 `python -m pip install distpy`
+
 On Linux
+
 `pip install distpy`
