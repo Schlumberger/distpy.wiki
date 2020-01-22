@@ -17,9 +17,12 @@ Consider the following steps, which would correspond to a basic event detector:
 
 The following [dot language](https://www.graphviz.org/doc/info/lang.html) description captures the relationships
 
-`digraph G {`
-`load_data_0 -> fft_1`
-`load_data_0 -> thumbnail_2`
+```
+digraph G {
+load_data_0 -> fft_1
+load_data_0 -> thumbnail_2
+```
+
 `fft_1 -> rms_from_fft_3`
 
 `load_data_0 -> butter_4`
