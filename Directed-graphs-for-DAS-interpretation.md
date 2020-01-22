@@ -5,11 +5,13 @@ For example, if we have  _n_ data-chunks ingested from the store and want _m_ in
 ![General graph for n-seconds and m-output interpretations](https://github.com/Schlumberger/distpy/blob/master/docs/overview.svg)
 
 This rather complicated n-by-m interaction is broken down in **distpy** into the following generic steps:
-1. Ingest (a few very large files to _n_ **numpy** 2D array files, each containing 1-second of data)
-2. Strainrate-to-Summary (for each of the _n_ files, perform a directed graph signal processing flow, resulting in _n_ times _m_ results)
-3. Ingest (Amalgamate all _n_ results for each result type, resulting in _m_ output files)
+1. **Ingest** (a few very large files to _n_ **numpy** 2D array files, each containing 1-second of data)
+2. **Strainrate-to-Summary** (for each of the _n_ files, perform a directed graph signal processing flow, resulting in _n_ times _m_ results)
+3. **Ingest** (Amalgamate all _n_ results for each result type, resulting in _m_ output files)
 
+This makes **distpy** potentially quite storage-hungry during processing (i.e. temporary storage), but this does enable the problem to be treated as up to _n_-way parallel, so with elastic compute the processing can be completed very quickly even for huge datasets. 
 
+The **strainrate-to-summary** step is captured as a sub-graph, and that sub-graph is identical across all the _n_ datablocks. In **distpy** this sub-graph is captured separately in a JSON file, so the code can go to data (e.g. a push to the Edge for real-time processing and ony the _m_ outputs served back), or the data can come to the code (e.g. upload to Cloud cold storage, followed by up to _n_-way parallel processing).
 
 ## The description of processing flows as a graph
 Consider the following steps, which would correspond to a basic event detector:
