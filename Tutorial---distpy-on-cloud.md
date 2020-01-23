@@ -19,7 +19,7 @@ Details on mounting the storage can be found in [Microsoft's Azure documentation
 
 On Azure, for the SEG-Y ingestion step, the mounted datalake will be the `in_drive` for ingesting SEG-Y. The name must include the prefix `/dbfs/`, which means "data base file system", even though you will have apparently mounted to `/mnt/` in the previous step.
 When generating the resulting WITSML files, the `in_drive` is the temporary storage, and the `out_drive` will be our datalake.
-**distpy** has a convention of project naming, so the datalake directory should be `{projectname}/{segy_directory}' and we will create a similar `{projectname}/{ingested_directory}` structure on the temporary storage.
+**distpy** has a convention of project naming, so the datalake directory should be `{projectname}/{segy_directory}` and we will create a similar `{projectname}/{ingested_directory}` structure on the temporary storage.
 In this example we will assume that this is the first project at Schlumberger Cambridge Research in 2020, so our local naming convention gives us a project name of `2020scr0001`, you are free to choose any project naming convention you want this is just a root directory name for your project.
 We are running in parallel and, for this example, we started a cluster with 8 cpus. You can adjust the `parallel` and `ncpu` to suit your own requested cluster.
 
