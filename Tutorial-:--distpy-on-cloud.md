@@ -26,7 +26,7 @@ In this example we will assume that this is the first project at Schlumberger Ca
 
 We are running in parallel and, for this example, we started a cluster with 8 cpus. You can adjust the `parallel` and `ncpu` to suit your own requested cluster.
 
-The complete JSON for the ingestion part looks like:
+The complete configuration JSON for the ingestion part looks like:
 ```
 {
  "in_drive"  : "/dbfs/mnt/segy/",
@@ -38,4 +38,44 @@ The complete JSON for the ingestion part looks like:
  "ncpu"      : 8
 }
 ```
+and for the processing part we have:
+```
+{
+ "in_drive"  : "/dbfs/tmp/hdvs/",
+ "out_drive" : "/dbfs/mnt/segy/",
+ "project"   : "2020scr0001",
+ "data"      : "sgy_data",
+ "results"   : "witsml",
+ "parallel_flag"  : 1,
+ "ncpu"      : 8
+}
+```
+Additionally, we need to provide a set of commands corresponding to the signal processing graph. For noise logs we have high pass filters on total energy (see the [paper by McKinley et al. (1973)](https://www.onepetro.org/journal-paper/SPE-3999-PA) or the [Wikipedia entry on Spectral Noise Logging](https://en.wikipedia.org/wiki/Spectral_noise_logging) for an introduction). Noise log bands are not the only choice and there are reasons to choose other schemes for automated detection systems, a discussion on this topic in a machine-learning context can be found in the [SPE Journal paper by van der Spek et al., (1999).](https://www.onepetro.org/journal-paper/SPE-59067-PA). 
+
+
+For the standard noise log  attributes, the command JSON for the lowest 3 bands looks like:
+```
+{
+"document" : 0,
+"name" : "Standard 3-band Noise Log",
+"description" : "Creates total energy outputs for the 200*, 600* and 1000* bands of a conventional Noise Log.",
+"command_list" :
+[
+ { "name" : "fft",            "uid" :  1, "in_uid" :  0 },
+ { "name" : "rms_from_fft",   "uid" :  2, "in_uid" :  1, "low_freq" : 0, "high_freq" : -1 },
+ { "name" : "multiple_calcs", "uid" :  3, "in_uid" :  1,   "func" : "te_from_fft",         "low_freq" : [200,600,1000],           "high_freq" : [-1,-1,-1] },
+ { "name" : "write_witsml",   "uid" :  4, "in_uid" :  3, "directory_out" : "NoiseLog",   "low_freq" : [200,600,1000],           "high_freq" : [-1,-1,-1],  "gather_uids" : [2], "data_style" : "NoiseLog" }
+]
+}
+```
+A few key features that are generic to many **distpy** processing flows are worth highlighting in this example.
+
+Every command step has a unique identifier, `uid`, in a purely linear flow these increment. Each command receives the output from a previously executed command via the `in_uid`, and can receive output from multiple additional commands via the `gather_uids` list. There is an unlisted command with '"uid" : 0`, corresponding to reading of a data chunk. This root-node of the signal processing tree is assumed.
+
+To help clarify the command system we will provide information on each command in turn. This information can be generated for a given flow as a LATEX LANGUAGE LINK appendix, together with a DOT LANGUAGE LINK picture of the overall flow, by setting the `"document" : 1` 
+
+The following text comse from this AUTODOCUMENT LINK option:
+
+
+
 
