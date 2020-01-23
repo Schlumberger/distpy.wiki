@@ -31,7 +31,7 @@ The complete JSON for the ingestion part looks like:
 {
  "in_drive"  : "/dbfs/mnt/segy/",
  "out_drive" : "/dbfs/tmp/hdvs/",
- "project"   : "2019scr0001",
+ "project"   : "2020scr0001",
  "data"      : "sgy",
  "results"   : "sgy_data",
  "parallel_flag"  : 1,
