@@ -50,7 +50,7 @@ and for the processing part we have:
  "ncpu"      : 8
 }
 ```
-Additionally, we need to provide a set of commands corresponding to the signal processing graph. For noise logs we have high pass filters on total energy (see the [paper by McKinley et al. (1973)](https://www.onepetro.org/journal-paper/SPE-3999-PA) or the [Wikipedia entry on Spectral Noise Logging](https://en.wikipedia.org/wiki/Spectral_noise_logging) for an introduction). Noise log bands are not the only choice and there are reasons to choose other schemes for automated detection systems, a discussion on this topic in a machine-learning context can be found in the [SPE Journal paper by van der Spek et al., (1999).](https://www.onepetro.org/journal-paper/SPE-59067-PA). 
+Additionally, we need to provide a set of commands corresponding to the signal processing graph. For noise logs we have high pass filters on total energy (see the [paper by McKinley et al. (1973)](https://www.onepetro.org/journal-paper/SPE-3999-PA) or the [Wikipedia entry on Spectral Noise Logging](https://en.wikipedia.org/wiki/Spectral_noise_logging) for an introduction). Noise log bands are not the only choice and there are reasons to choose other schemes for automated detection systems, a discussion on this topic in a machine-learning context can be found in the [SPE Journal paper by van der Spek et al., (1999).](https://www.onepetro.org/journal-paper/SPE-59067-PA) 
 
 
 For the standard noise log  attributes, the command JSON for the lowest 3 bands looks like:
