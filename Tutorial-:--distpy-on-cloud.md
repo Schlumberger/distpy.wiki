@@ -79,11 +79,11 @@ The following text comes from this AUTODOCUMENT LINK option:
 
 
 We suggest putting files containing the two configurations and the signal processing flow in the temporary storage. In what follows we assume that the files are respectively:
-'''
+```
 /dbfs/tmp/hdvs/config/sgyConfig.json
 /dbfs/tmp/hdvs/config/strainrate2noiselogConfig.json
 /dbfs/tmp/hdvs/config/strainrate2noiselog.json
-'''
+```
 
 
 
