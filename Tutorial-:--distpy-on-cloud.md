@@ -84,6 +84,23 @@ We suggest putting files containing the two configurations and the signal proces
 /dbfs/tmp/hdvs/config/strainrate2noiselogConfig.json
 /dbfs/tmp/hdvs/config/strainrate2noiselog.json
 ```
+## Step 3: Run the script
+The **distpy** python script for Noise logging includes a final averaging step because conventionally Noise Logs would be over a 5 minute average per station. The `averageFBE()` function constructs an extending average window, returning both average and standard deviation results. This allows review of the standard deviation to determine when sufficient time have been averaged for the Noise Log.
+
+```
+import distpy.ingesters.parallel_ingest_sgy
+import distpy.controllers.parallel_strainrate_processing
+import distpy.io_help.witsmlfbe
+import os
+
+def main(config_segy, config_segy2witsml, witsmldir, outdir_avg, outdir_std):
+    if not os.path.exists(outdir):
+        os.makedirs(outdir)
+    if not os.path.exists(outdir_std):
+        os.makedirs(outdir_std)
+
+
+```
 
 
 
