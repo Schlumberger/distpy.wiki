@@ -15,7 +15,7 @@ When writing python for Windows, due to the single-threaded nature of the python
 If you use this approach in your python scripts, they will work just as well on Windows and linux and will retain the 
 massively scalable feature of **distpy**. 
 
-If you've already completed the OTHER TUTORIAL, there is no difference in the python script when generating perceptual hashes. All of the changes required to complete this case are contained in the JSON file that describes the processing flow. This enables you to PROTECT YOUR WORKFLOWS AND EXTENSIONS.
+If you've already completed the [cloud tutorial](https://github.com/Schlumberger/distpy/wiki/Tutorial-:--distpy-on-cloud), there is no difference in the python script when generating perceptual hashes. All of the changes required to complete this case are contained in the JSON file that describes the processing flow. This enables you to PROTECT YOUR WORKFLOWS AND EXTENSIONS.
 
 ## Perceptual hashes in distpy
 In general [perceptual hashes](https://en.wikipedia.org/wiki/Perceptual_hashing) are hash encodings that strongly reflect the data generating them. This is in contrast to encryption hashes which are intended to hide their origin.
