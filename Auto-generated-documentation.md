@@ -20,7 +20,7 @@ In a **distpy** command configuration file, you will see something like:
 }
 ```
 
-This is the example we saw discussed in the DESCRIPTION OF JSON CONFIGURATIONS_LINK. 
+This is the example we saw discussed in the [directed graphs example.](https://github.com/Schlumberger/distpy/wiki/Directed-graphs-for-DAS-interpretation). 
 The first 3 items are of interest to us now.
 `"document" : 1,`
 informs **distpy** that we want to write documentation corresponding to this workflow, rather than bulk processing lots of data chunks. 
