@@ -111,7 +111,6 @@ def main(config_segy, config_segy2witsml, witsmldir, outdir_avg, outdir_std):
         distpy.io_help.witsmlfbe.averageFBE(files, root, outdir, outdir_std)
 
 if __name__ == '__main__':
-
     # Some paths
     TMP_PATH = '/dbfs/tmp/hdvs'
     STORAGE_PATH = '/dbfs/mnt/hdvs'
