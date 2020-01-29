@@ -94,10 +94,30 @@ import distpy.io_help.witsmlfbe
 import os
 
 def main(config_segy, config_segy2witsml, witsmldir, outdir_avg, outdir_std):
+    # ingest SEGY
+    distpy.ingesters.parallel_ingest_sgy.main(config_segy)
+
+    # SEGY to Noise Logs
+    distpy.controllers.parallel_strainrate_processing.main(config_segy2witsml)
+
+    # Make sure that the additional output directories exist to hold the long-term average and standard deviation
     if not os.path.exists(outdir):
         os.makedirs(outdir)
     if not os.path.exists(outdir_std):
         os.makedirs(outdir_std)
+
+    # Average up the Noise Logs
+    for root, dirs, files in os.walk(witsmldir):
+        distpy.io_help.witsmlfbe.averageFBE(files, root, outdir, outdir_std)
+
+if __name__ == '__main__':
+    config_segy = '{PATH}/config/sgyConfig.json'
+    config_segy2witsml = '{PATH}'/config/strainrate2noiselogConfig.json'
+    witsmldir = '{PATH}/witsml/NoiseLog'
+    outdir = '{PATH}/witsml/NoiseLog_avg'
+    outdir_std = '{PATH}/witsml/NoiseLog_std'
+
+    main(config_segy, config_segy2witsml, witsmldir, outdir, outdir_std)
 
 
 ```
