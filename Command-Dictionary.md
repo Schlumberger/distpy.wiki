@@ -5,6 +5,7 @@ This is an alphabetical list of the commands in [pub_command_set.py](https://git
 used only for generating the documentation and is not a viable
 processing flow.
 
+
 abs
 ---
 
@@ -95,20 +96,18 @@ lta
 destripe
 --------
 
-Undocumented feature
+Remove vertical stripes from the data using extra_numpy.destripe().
 
 diff
 ----
 
-Simple differencing using the windowlength as the offset.
+Simple differencing using the `window_length` as the offset.
 
-windowlength
-
+`window_length`
 :   The length of a running mean window\
     default : 5
 
-axis
-
+`axis`
 :   The axis to apply an operation to, typically in distpy axis=0 for
     depth and axis=1 for time\
     default : -1
@@ -118,20 +117,20 @@ downsample
 
 Downsampling to reduce the data size.
 
-xsample
-
+`xsample`
 :   The level of downsampling in the x-directioin\
     default : 1
 
-tsample
-
+`tsample`
 :   The level of downsampling in the time-direction\
     default : 1
 
 downwave
 --------
 
-Undocumented feature
+Calculate the down-going waves using extra_numpy.downwave(). Note that
+the data should be 2D FFTd before this command and are returned as
+complex values.
 
 fft
 ---
@@ -139,8 +138,7 @@ fft
 Compute the Fast Fourier Transform (FFT) of the data along the requested
 axis.
 
-axis
-
+`axis`
 :   The axis to apply an operation to, typically in distpy axis=0 for
     depth and axis=1 for time\
     default : -1
@@ -149,25 +147,21 @@ gaussian
 --------
 
 Applies a 2D Gaussian blurring filter using
-signal.ndarray.gaussianfilter().
+`scipy.signal.ndarray.gaussianfilter()`.
 
-xsigma
-
+`xsigma`
 :   A standard deviation in the x-direction\
     default : 1.0
 
-tsigma
-
+`tsigma`
 :   A standard deviation in the time direction\
     default : 1.0
 
-xorder
-
+`xorder`
 :   In a 2D filter this is the order in the x-direction\
     default : 5
 
-torder
-
+`torder`
 :   In a 2D filter, this is the order in the t-direction\
     default : 5
 
@@ -177,8 +171,7 @@ ifft
 Compute the Inverse Fast Fourier Transform (IFFT) of the data along the
 requested axis.
 
-axis
-
+`axis`
 :   The axis to apply an operation to, typically in distpy axis=0 for
     depth and axis=1 for time\
     default : -1
@@ -191,15 +184,13 @@ Take the real value of the input
 runningmean
 -----------
 
-A 1D running mean averaging filter, using the extranumpy.runningmean().
+A 1D running mean averaging filter, using the `extra_numpy.running_mean()`.
 
-windowlength
-
+`window_length`
 :   The length of a running mean window\
     default : 5
 
-axis
-
+`axis`
 :   The axis to apply an operation to, typically in distpy axis=0 for
     depth and axis=1 for time\
     default : 0
@@ -209,17 +200,15 @@ macro
 
 Create a macro containing sub-commands
 
-commandlist
-
+`command_list`
 :   A list of sub-commands collected in a single macro
 
 medianfilter
 ------------
 
-Applies a 2D square median filter using ndimage.medianfilter().
+Applies a 2D square median filter using `ndimage.medianfilter()`.
 
-distance
-
+`distance`
 :   The number of samples in a median filter\
     default : 3
 
@@ -230,35 +219,43 @@ Elementwise multiply, the output data-type will be the same as thaat of
 the data entering in the inuid. This data is multiplied by data provided
 in the gatheruids
 
-multiplecalcs
+multiple_calcs
 -------------
 
-Undocumented feature
+Perform multiple calculations using the `extra_numpy.reduced_mem()` system.
 
-peaktopeak
+`low_freq`
+:   A list of low frequency values for band-pass windows in Hz\
+    default : None
+
+`high_freq`
+:   A list of high frequency values for band-pass windows in Hz\
+    default : None
+
+`func`
+:   Either `rms_from_fft` or `te_from_fft`
+
+peak_to_peak
 ----------
 
 The maximum peak-to-peak difference with the maximum and minimum
-separated by less than the defined windowlength. This reduces the data
+separated by less than the defined `window_length`. This reduces the data
 from 2D (x,t) to a trace (x).
 
-windowlength
-
+`window_length`
 :   The length of a running mean window\
     default : 5
 
-rmsfromfft
+rms_from_fft
 ----------
 
 Calculate the RMS energy between two frequencies.
 
-lowfreq
-
+`low_freq`
 :   A list of low frequency values for band-pass windows in Hz\
     default : None
 
-highfreq
-
+`high_freq`
 :   A list of high frequency values for band-pass windows in Hz\
     default : None
 
@@ -266,28 +263,25 @@ sum
 ---
 
 Sums the data along the specified axis, reducing from 2D to 1D using
-numpy.sum().
+`numpy.sum()`.
 
-axis
-
+`axis`
 :   The axis to apply an operation to, typically in distpy axis=0 for
     depth and axis=1 for time\
     default : 1
 
-stalta
+sta_lta
 ------
 
 Short-term average (STA) divided by long-term average (LTA). This
 transform highlights onset and so often forms part of an automated pick
 or edge-detection.
 
-sta
-
+`sta`
 :   The short-term average window-length in samples\
     default : 50
 
-lta
-
+`lta`
 :   The long-term average window-length in samples\
     default : 200
 
@@ -297,85 +291,85 @@ thumbnail
 Create a thumbnail image of the current 2D processed data in the
 specified format.
 
-directoryout
-
+`directory_out`
 :   The subdirectory where results will be written\
     default : NONE
 
-format
-
+`format`
 :   The format of the picture output\
     default : png
 
-cliplevel
-
+`cliplevel`
 :   The number of standard devaitions about the mean for plotting
     thumbnails\
     default : 1.0
 
-upwave
+up_wave
 ------
 
-Undocumented feature
+Calculate the up-going waves using `extra_numpy.up_wave()`. Note that the
+data should be 2D FFTd before this command and are returned as complex
+values.
 
-velocitymap
+velocity_map
 -----------
 
-Undocumented feature
+Calculate the phase velocity at each pixel in a 2D FFT space.
 
-velocitymask
+velocity_mask
 ------------
 
-Undocumented feature
+Construct a phase-velocity filter in 2D space. The input should be from
+the `velocity_map` command.
+
+`min_velocity`
+:   The minimum phase velocity\
+    default : 1400
+
+`max_velocity`
+:   The maximum phase velocity\
+    default : 1600
 
 wiener
 ------
 
-2D Wiener filter. See scipy.signal.wiener.
+2D Wiener filter. See `scipy.signal.wiener`.
 
-xdir
-
+`xdir`
 :   Wiener filter length in the x-direction\
     default : 5
 
-tdir
-
+`tdir`
 :   Wiener filter length in the t-direction\
     default : 5
 
-noisePower
-
+`noisePower`
 :   The noise power in the Wiener filter\
     default : None
 
-writewitsml
+write_witsml
 -----------
 
 Write out to the WITSML/FBE format, suitable for loading into viewers
 such as Techlog or Petrel.
 
-directoryout
-
+`directory_out`
 :   The subdirectory where results will be written\
     default : NONE
 
-xaxis
-
+`xaxis`
 :   A numpy vector of distances along the fibre\
     default : None
 
-datastyle
-
+`data_style`
 :   A string identifier for the data inside the WITSML file\
     default : NONE
 
-lowfreq
-
+`low_freq`
 :   A list of low frequency values for band-pass windows in Hz\
     default : None
 
-highfreq
-
+`high_freq`
 :   A list of high frequency values for band-pass windows in Hz\
     default : None
 
@@ -526,4 +520,3 @@ JSON example
             }
         ]
     }
-
