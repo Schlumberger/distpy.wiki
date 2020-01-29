@@ -1,7 +1,4 @@
-Current list of commands
-========================
-
-This is an alphabetical list of the commands in [pub_command_set.py](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/pub_command_set.py), it is
+This is an alphabetical list of the commands in [pub_command_set.py](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/pub_command_set.py), the example JSON  is
 used only for generating the documentation and is not a viable
 processing flow.
 
