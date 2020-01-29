@@ -1,14 +1,9 @@
 Current list of commands
 ========================
 
-This is an alphabetical list of the commands in pubcommandset, it is
+This is an alphabetical list of the commands in [pub_command_set.py](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/pub_command_set.py), it is
 used only for generating the documentation and is not a viable
 processing flow.
-
-loaddata
---------
-
-Undocumented feature
 
 abs
 ---
@@ -21,7 +16,6 @@ argmax
 Index of the maximum value in each row or column.
 
 axis
-
 :   The axis to apply an operation to, typically in distpy axis=0 for
     depth and axis=1 for time\
     default : -1
@@ -33,30 +27,25 @@ Setup a Butterworth filter using scipy.signal.butter() and apply it
 using scipy.signal.filtfilt()
 
 order
-
 :   The order for a filter calculation such as the Butterworth filter\
     default : 5
 
 type
-
 :   The type of a filter which can be lowpass, highpass, bandpass, or
     bandstop\
     default : lowpass
 
 padtype
-
 :   The type of end-effect control on a filter, see
     scipy.signal.filtfilt\
     default : even
 
 prf
-
 :   The pulse repetition frequency in Hz (one over the time sample
     rate)\
     default : 10000
 
 freq
-
 :   A frequency in Hz\
     default : 200.0
 
@@ -67,32 +56,26 @@ Clip the data so that all subsequent operations operate on a small
 window.
 
 xaxis
-
 :   A numpy vector of distances along the fibre\
     default : None
 
 taxis
-
 :   A numpy vector of times associated with columns of data\
     default : None
 
 xmin
-
 :   A minimum value on the x-axis\
     default : None
 
 xmax
-
 :   A maximum value on the x-axis\
     default : None
 
 tmin
-
 :   A minimum value on the time-axis\
     default : None
 
 tmax
-
 :   A maximum value on the time-axis\
     default : None
 
@@ -102,12 +85,10 @@ countpeaks
 Couting peaks in a signal using scipy.signal.findpeakscwt().
 
 sta
-
 :   The short-term average window-length in samples\
     default : 50
 
 lta
-
 :   The long-term average window-length in samples\
     default : 200
 
