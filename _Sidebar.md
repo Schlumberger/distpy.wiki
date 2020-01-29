@@ -1,22 +1,19 @@
 
 ## Command Index
+### A
 [abs](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#abs)
 [argmax](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#argmax)
-
+### B
 [butter](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#butter)
-
+### C
 [clip](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#clip)
-
 [count_peaks](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#count_peaks)
-
+### D
 [destripe](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#destripe)
-
 [diff](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#diff)
-
 [downsample](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#downsample)
-
 [down_wave](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#down_wave)
-
+### F
 [fft](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#fft)
 
 [gaussian](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#gaussian)
