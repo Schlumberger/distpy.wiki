@@ -16,7 +16,7 @@ argmax
 
 Index of the maximum value in each row or column.
 
-axis
+`axis`
 :   The axis to apply an operation to, typically in distpy axis=0 for
     depth and axis=1 for time\
     default : -1
@@ -24,79 +24,78 @@ axis
 butter
 ------
 
-Setup a Butterworth filter using scipy.signal.butter() and apply it
-using scipy.signal.filtfilt()
+Setup a Butterworth filter using `scipy.signal.butter()` and apply it
+using `scipy.signal.filtfilt()`
 
-order
+`order`
 :   The order for a filter calculation such as the Butterworth filter\
     default : 5
 
-type
+`type`
 :   The type of a filter which can be lowpass, highpass, bandpass, or
     bandstop\
     default : lowpass
 
-padtype
+`padtype`
 :   The type of end-effect control on a filter, see
-    scipy.signal.filtfilt\
+    `scipy.signal.filtfilt`\
     default : even
 
-prf
+`prf`
 :   The pulse repetition frequency in Hz (one over the time sample
-    rate)\
+    rate). This is automatically defined from the configuration. \
     default : 10000
 
-freq
+`freq`
 :   A frequency in Hz\
     default : 200.0
 
 clip
 ----
-
 Clip the data so that all subsequent operations operate on a small
 window.
 
-xaxis
+`xaxis`
 :   A numpy vector of distances along the fibre\
     default : None
 
-taxis
+`taxis`
 :   A numpy vector of times associated with columns of data\
     default : None
 
-xmin
+`xmin`
 :   A minimum value on the x-axis\
     default : None
 
-xmax
+`xmax`
 :   A maximum value on the x-axis\
     default : None
 
-tmin
+`tmin`
 :   A minimum value on the time-axis\
     default : None
 
-tmax
+`tmax`
 :   A maximum value on the time-axis\
     default : None
 
 countpeaks
 ----------
 
-Couting peaks in a signal using scipy.signal.findpeakscwt().
+Couting peaks in a signal using `scipy.signal.findpeakscwt()`.
 
-sta
+`sta`
 :   The short-term average window-length in samples\
     default : 50
 
-lta
+`lta`
 :   The long-term average window-length in samples\
     default : 200
 
 destripe
 --------
 
-Remove vertical stripes from the data using extra_numpy.destripe().
+Remove vertical stripes from the data using `extra_numpy.destripe()`.
 
 diff
 ----
@@ -125,10 +124,10 @@ Downsampling to reduce the data size.
 :   The level of downsampling in the time-direction\
     default : 1
 
-downwave
+down_wave
 --------
 
-Calculate the down-going waves using extra_numpy.downwave(). Note that
+Calculate the down-going waves using `extra_numpy.down_wave()`. Note that
 the data should be 2D FFTd before this command and are returned as
 complex values.
 
