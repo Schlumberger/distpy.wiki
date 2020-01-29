@@ -25,7 +25,7 @@ An extended command set module contains the following aspects:
 2. A function KnownCommands that extends a python dictionary of BasicCommand objects with the classes in the module
 
 The pattern for extending commands is shown here, with an example that implements our own version of the AbsCommand
-'''
+```
 from distpy.calc.pub_command_set import BasicCommand
 
 class AbsCommand(BasicCommand):
@@ -35,22 +35,22 @@ class AbsCommand(BasicCommand):
     def execute(self):
         self._result = numpy.abs(self._previous.result())
 
-'''
-This is the minimum required implementation, there is no requirement to implmement the automatic-documentation. Any parameter configuration your command has is provided in the 'jsonArgs'.
-The 'execute(self)' method is where your calculation algorithm resides. The 'self._previous.result()' will be a **numpy** array containing the results of the preceding command. Placing your results in 'self._result' makes them availabe to the next layer of commands.
+```
+This is the minimum required implementation, there is no requirement to implmement the automatic-documentation. Any parameter configuration your command has is provided in the `jsonArgs`.
+The `execute(self)` method is where your calculation algorithm resides. The `self._previous.result()` will be a **numpy** array containing the results of the preceding command. Placing your results in `self._result` makes them availabe to the next layer of commands.
 
 The associated 'KnownCommands()' function is:
-'''
+```
 def KnownCommands(knownList):
     knownList['abs']     = AbsCommand
     return knownList    
-'''
+```
 
 ## The preferred approach
-In the examples above the module for my commands was 'distpy_mine.calc.my_command_set', which mirrors the location of the command set module in the **distpy** package, which is 'distpy.calc.pub_command_set'. We encourage you to create extensions to the ingesters and command sets by mirroring the structure of the **distpy** package, so that you can then defer deciding which parts of your code are shareable with the wider community. You can then develop in a "proprietary mode" where all your code is in-house, and later decide which commands are sufficiently generic and useful to contribute to the main **distpy** project. 
+In the examples above the module for my commands was `distpy_mine.calc.my_command_set`, which mirrors the location of the command set module in the **distpy** package, which is `distpy.calc.pub_command_set`. We encourage you to create extensions to the ingesters and command sets by mirroring the structure of the **distpy** package, so that you can then defer deciding which parts of your code are shareable with the wider community. You can then develop in a "proprietary mode" where all your code is in-house, and later decide which commands are sufficiently generic and useful to contribute to the main **distpy** project. 
 
 ## An explanation of the design choice
-The list of string-based names of command set modules, which appears as an optional entry in the top-level 'distpy.controllers.parallel_strainrate_processing.main()' function, coupled with the 'KnownCommands()' function in each command set module, was chosen so that the massively scalable asynchronous processing feature of **distpy** is preserved. The loading of the module is deferred to the creation of the asynchronous calculation on a single chunk of data. You can see how this is done in the ['CommandFactory()'](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/processing_commands.py):
+The list of string-based names of command set modules, which appears as an optional entry in the top-level `distpy.controllers.parallel_strainrate_processing.main()` function, coupled with the `KnownCommands()` function in each command set module, was chosen so that the massively scalable asynchronous processing feature of **distpy** is preserved. The loading of the module is deferred to the creation of the asynchronous calculation on a single chunk of data. You can see how this is done in the [`CommandFactory()`](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/processing_commands.py):
 ```
 def CommandFactory(commandList, commandJson, extended_list=[]):
     # currently we are just extending our own list...
@@ -67,4 +67,4 @@ def CommandFactory(commandList, commandJson, extended_list=[]):
         exec('knownList = '+module_name+'.KnownCommands(knownList)')
 ```
 
-Each supplied command set is parsed in order, starting from 'distpy.calc.pub_command_set'. The results of the successive 'KnownCommands()' functions are potentially over-writing previous definitions of similarly named commands. This means that if we have implemented a far superior version of 'abs()' in our numerical library, it is our command that is used in favour of the original **distpy** command. 
+Each supplied command set is parsed in order, starting from `distpy.calc.pub_command_set`. The results of the successive `KnownCommands()` functions are potentially over-writing previous definitions of similarly named commands. This means that if we have implemented a far superior version of `abs()` in our numerical library, it is our command that is used in favour of the original **distpy** command. 
