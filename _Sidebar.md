@@ -1,3 +1,4 @@
+[### Command Dictionary](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary)
 [abs](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#abs)
 [argmax](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#argmax)
 [butter](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#butter)
