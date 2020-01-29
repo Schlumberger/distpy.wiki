@@ -111,14 +111,21 @@ def main(config_segy, config_segy2witsml, witsmldir, outdir_avg, outdir_std):
         distpy.io_help.witsmlfbe.averageFBE(files, root, outdir, outdir_std)
 
 if __name__ == '__main__':
-    config_segy = '{PATH}/config/sgyConfig.json'
-    config_segy2witsml = '{PATH}'/config/strainrate2noiselogConfig.json'
-    witsmldir = '{PATH}/witsml/NoiseLog'
-    outdir = '{PATH}/witsml/NoiseLog_avg'
-    outdir_std = '{PATH}/witsml/NoiseLog_std'
+
+    # Some paths
+    TMP_PATH = '/dbfs/tmp/hdvs'
+    STORAGE_PATH = '/dbfs/mnt/hdvs'
+    PROJECT = '2020scr0001'
+    CONFIG = 'config'
+    WITSML = 'witsml'
+
+    config_segy = os.path.join(STORAGE_PATH,PROJECT,CONFIG,'sgyConfig.json')
+    config_segy2witsml = os.path.join(STORAGE_PATH,PROJECT,CONFIG,'strainrate2noiselogConfig.json')
+    witsmldir = os.path.join(TMP_PATH,PROJECT,WITSML,'NoiseLog')
+    outdir = os.path.join(STORAGE_PATH,PROJECT,WITSML,'NoiseLog_avg')
+    outdir_std = os.path.join(STORAGE_PATH,WITSML,'NoiseLog_std')
 
     main(config_segy, config_segy2witsml, witsmldir, outdir, outdir_std)
-
 
 ```
 
