@@ -83,4 +83,25 @@ FOR EFFICIENCY, WHERE AVAILABLE, PROCESS IN BATCHES OF 500 TRACES
 USING THE SIGNAL PROCESSING FLOW DESCRIBED IN /home/projects/2020prj0001/config/strainrate2summary.json
 ```
 
+The example `strainrate2summmary.json` performs a Noise Log interpretation flow, which is covered in the [Azure tutorial](https://github.com/Schlumberger/distpy/wiki/Tutorial-:--distpy-on-cloud):
+
+```
+{
+"document" : 0,
+"name" : "Standard 3-band Noise Log",
+"description" : "Creates total energy outputs for the 200*, 600* and 1000* bands of a conventional Noise Log.",
+"command_list" :
+[
+ { "name" : "fft",            "uid" :  1, "in_uid" :  0 },
+ { "name" : "rms_from_fft",   "uid" :  2, "in_uid" :  1, "low_freq" : 0, "high_freq" : -1 },
+ { "name" : "multiple_calcs", "uid" :  3, "in_uid" :  1,   "func" : "te_from_fft",     "low_freq" : [200,600,1000], "high_freq" : [-1,-1,-1] },
+ { "name" : "write_witsml",   "uid" :  4, "in_uid" :  3, "directory_out" : "NoiseLog", "low_freq" :[200,600,1000], "high_freq" : [-1,-1,-1],  "gather_uids" : [2], "data_style" : "NoiseLog" }
+]
+}
+```
+What is of special interest here is the `"write_witsml"` command and its `"directory_out" : "NoiseLog"` attribute. This will push the results to a new sub-directory called `NoiseLog`, so the WITSML output will be written to:
+```
+/home/projects/2020prj0001/witsml/NoiseLog/*
+``` 
+The aim of this scheme is to allow multiple types of output pushed to different sub-directories. Each output type can have multiple interptation attributes, for example the Noise Log case above will have 4 attributes, the total RMS and the 3 noise log total energy cuts.
 
