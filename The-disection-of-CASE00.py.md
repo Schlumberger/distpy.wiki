@@ -29,8 +29,8 @@ To clarify, in the case of a Linux run, the following JSON:
 
 ```
 {
- "in_drive"  : "/dbfs/mnt/segy/",
- "out_drive" : "/dbfs/tmp/hdvs/",
+ "in_drive"  : "/archive/projects/",
+ "out_drive" : "/scratch/myusername/",
  "project"   : "2020scr0001",
  "data"      : "sgy",
  "results"   : "sgy_data",
@@ -41,6 +41,6 @@ To clarify, in the case of a Linux run, the following JSON:
 translates to the following directory structure and hardware instruction:
 ```
 INCOMING DATA:    /archive/projects/2020prj0001/segy/*
-OUTGOING RESULTS: /scratch/projects/2020prj0001/sgy_data/*
+OUTGOING RESULTS: /scratch/myusername/2020prj0001/sgy_data/*
 EXECUTE IN PARALLEL USING 128 ASYNCHRONOUS PROCESSES
 ```
