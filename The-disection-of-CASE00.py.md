@@ -15,4 +15,32 @@ import distpy.controllers.parallel_plots
 There is one import for each of the steps in the typical workflow:
 1. Ingesting data from an archive to a scratch or "hot" space for rapid asynchronous parallel processing. Step 1 could appear in a separate automatically invoked script (see example of Serverless Functions, where there is no controlling script)
 2. Apply the signal processing chain asynchronously to each chunk of data, possibly writing results to the scratch space, the archive or some intermediate project storage space.
-3.  Some or all of the results from step 2 might be useful for plotting or further signal processing. This step ingests data from WITSML. For distributed temperature data, your first step might be this one.
+3. Some or all of the results from step 2 might be useful for plotting or further signal processing. This step ingests data from WITSML. For distributed temperature data, your first step might be this one.
+4. These ingested results can be plotted as waterfall plots or false colour images to aid visual interpretation.
+
+# The JSON configuration files
+The **distpy** system can be flexibly configured to the target hardware. We separate the configuration of the system from the signal processing chain configuration. The system is separately configured for each of the steps, this is because there is no restriction on carrying out all the steps on the same hardware. For example, we can have step 1 carried out on the Edge, with the data chunked and uploaded asynchronously to the compute centre on the offshore platform step 2 is then a Linux cluster compute step with the results being pass to the cloud storage; step 3 might ingest from cloud storage to a "hot" cloud data space; where step 4 is triggered as a serverless function delivering results that can be viewed from anywhere. This type of hybrid scheme is expected, and so the small overhead of specifying the same compute configuration when all 4 steps are on the same target hardware is an acceptable price to pay for the flexibility we need.
+
+A typical configuration file will have common elements such as `"in_drive"` and `"out_drive"` corresponding to the locations of `"data"` and `"results"`, together with a `"project"` name. These can all be thought of as directories, in the case of non-directory based storage they are actually prefixes but when using **distpy** this distinction can be ignored. 
+
+There is also a `"parallel_flag"` which can be set to `0` to disable parallel and receive more verbose output, which can be useful for testing, and a separate `"ncpu"` which is actually the number of aimultaneous asynchronous threads, but can generally be thought of as the number of available processors.
+
+To clarify, in the case of a Linux run, the following JSON:
+
+```
+{
+ "in_drive"  : "/dbfs/mnt/segy/",
+ "out_drive" : "/dbfs/tmp/hdvs/",
+ "project"   : "2020scr0001",
+ "data"      : "sgy",
+ "results"   : "sgy_data",
+ "parallel_flag"  : 1,
+ "ncpu"      : 128
+}
+```
+translates to the following directory structure and hardware instruction:
+```
+INCOMING DATA:    /archive/projects/2020prj0001/segy/*
+OUTGOING RESULTS: /scratch/projects/2020prj0001/sgy_data/*
+EXECUTE IN PARALLEL USING 128 ASYNCHRONOUS PROCESSES
+```
