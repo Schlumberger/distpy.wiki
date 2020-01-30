@@ -134,4 +134,90 @@ becomes
 /scratch/myusername/2020prj0001/interpretation/NoiseLog/1234567/band_01_200-nyquist.npy
 /scratch/myusername/2020prj0001/interpretation/NoiseLog/1234567/band_02_600-nyquist.npy
 /scratch/myusername/2020prj0001/interpretation/NoiseLog/1234567/band_03_1000-nyquist.npy
+/scratch/myusername/2020prj0001/interpretation/NoiseLog/1234567/measured_depth.npy
+/scratch/myusername/2020prj0001/interpretation/NoiseLog/1234567/time.npy
 ```
+## Plotting in distpy
+Since **distpy** is a lightweight data-handling and signal processing layer, plotting is not considered a core required functionality. There are many available viewers for WITSML and **numpy** file formats so there is not a strong need to augment what exists already. The plotting functions are, therefore, somewhat basic being suitable for quick-look annotated plots of results. They use the **matplotlib** package and no anti-aliasing is performed. Currently three types of plot exist: waterfall plots; false-colour stacks; and RGB false-colour.
+
+The example `plots.json' illustrates all the existing plotting features:
+```
+{
+"figure_size" : [ 36, 12],
+"dpi" : 100,
+"start_of_fibre" : 0,
+"end_of_fibre" : 480,
+"time_reference" : "time.npy",
+"depth_reference" : "measured_depth.npy",
+"depth_display_unit" : "ft",
+"well_segments" : "/home/projects/jobInfo/segments.txt",
+
+"label_list" : [ 
+{"event_label_start" : 200, "event_mark" : "2015-06-28 13:20:00", "event_text" : "Well Shut in" },
+{"event_label_start" : 300, "event_mark" : "2015-06-28 14:09:00", "event_text" : "Open Well 100 bbl/day" },
+{"event_label_start" : 400, "event_mark" : "2015-06-28 14:20:00", "event_text" : "open well 450 bbl/day" },
+{"event_label_start" : 600, "event_mark" : "2015-06-28 14:21:00", "event_text" : "Well Shut in" },
+{"event_label_start" : 600, "event_mark" : "2015-06-28 14:25:00", "event_text" : "system stop" }],
+
+"plots" : [
+{
+"plot_type" : "well_log",
+"out_plot" : "ALL_BANDS",
+"plot_list" : [ 
+ { "title_text" : "Band 0", "data" : "band_0-nyquist.npy", "colormap" : "UAVK" },
+ { "title_text" : "Band 1", "data" : "band_01_2-10.npy", "colormap" : "magma" },
+ { "title_text" : "Band 2", "data" : "band_02_10-50.npy", "colormap" : "cividis" },
+ { "title_text" : "Band 3", "data" : "band_03_50-200.npy", "colormap" : "plasma" },
+ { "title_text" : "Band 4", "data" : "band_04_200-500.npy", "colormap" : "viridis" } ]
+},
+{
+"plot_type" : "stack",
+"out_plot" : "STACK",
+"plot_list" : [ 
+ { "title_text" : "Band 1", "data" : "band_01_2-10.npy", "colormap" : "viridis", "alpha" : "0.25"},
+ { "title_text" : "Band 2", "data" : "band_02_10-50.npy", "colormap" : "plasma", "alpha" : "0.25"},
+ { "title_text" : "Band 3", "data" : "band_03_50-200.npy", "colormap" : "inferno", "alpha" : "0.25"},
+ { "title_text" : "Band 4", "data" : "band_04_200-500.npy", "colormap" : "magma", "alpha" : "0.25"} ]
+},
+{
+"plot_type" : "rgb",
+"out_plot" : "RGB",
+"plot_list" : [ 
+ { "title_text" : "Band 1", "data" : "band_01_2-10.npy", "inverted" : "yes"},
+ { "title_text" : "Band 2", "data" : "band_02_10-50.npy", "inverted" : "yes"},
+ { "title_text" : "Band 4", "data" : "band_04_200-500.npy", "inverted" : "yes"} ]
+}
+] 
+}
+```
+The `"figure_size"` and `"dpi"` control the resolution and are passed through to **matplotlib**. The `"start_of_fibre"` and `"end_of_fibre"` allow the data to be clipped for plotting using the `"depth_reference"`. The `"well_segments"` file contains a list of significant zones on the well to highlight (for example perforated intervals). The form of the `"well_segments"` file is:
+
+```
+MD        Zone
+ft
+100.0   1
+150.0
+200.0   2
+250.0
+300.0   3
+350.0
+``` 
+So here there are 3 Zones with the upper and lower measured depths given in feet. Unit conversion from feet to metres is handled in the plotting part of **distpy** only. In the signal processing the user must ensure consistent use of units.
+
+The `"label_list"` is a set of plot annotations described by times of interest, together with the well operation that occurred. For example:
+'''
+{"event_label_start" : 200, "event_mark" : "2015-06-28 13:20:00", "event_text" : "Well Shut in" },
+'''
+can be translated as:
+```
+DRAW A LINE ON THE PLOT AT THE DATESTAMP "2015-06-28 13:20:00"
+NEXT TO THIS LINE AT THE WELLBORE DEPTH OF 200 IN THE DISPLAY UNITS,
+DISPLAY THE TEXT "Well Shut in"
+```
+The list of `"plots"` contains 3 plots. Each plot has an `"out_plot"` name prefix (the plot-type is currently always PNG so the suffix is .png); a `"plot_type"` which is `"well_log"` for waterfall plots, `"stack"` for stacked false-colour or `"RGB"` for RGB false colour.
+
+### False colour images
+The `"stack"` option creates a composite by overlaying all of the plots in the list, with blending controlled by the '"alpha"` transparency.
+
+The `"RGB"` option creates a composite of 3 plots by assigning them respectively to the red, green and blue channels. The default is to use intensity scaled 0-1 across the image range; by settingin `"inverted"` to `"yes"` the intensity scale is inverted so that intensity (0,0,0) corresponds to white (i.e. RGB=(255,255,255)).
+
