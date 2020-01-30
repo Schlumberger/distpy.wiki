@@ -55,7 +55,7 @@ For small memory devices (both Edge and Serverless Functions tend to fall into t
 
 The final item, `"config"`, gives an explicit path to the location of the signal processing configuration. The use of an explicit path here, even though the example places the file in the project location, is to allow a central store of standardized signal processing flows to be used. 
 
-To clarify the JSON:
+To clarify, the following JSON:
 ```
 {
     "in_drive": "/scratch/myusername",
@@ -82,7 +82,5 @@ THE PULSE-REPETITION-FREQUENCY IS 10000 Hz
 FOR EFFICIENCY, WHERE AVAILABLE, PROCESS IN BATCHES OF 500 TRACES 
 USING THE SIGNAL PROCESSING FLOW DESCRIBED IN /home/projects/2020prj0001/config/strainrate2summary.json
 ```
-
-
 
 
