@@ -103,5 +103,5 @@ What is of special interest here is the `"write_witsml"` command and its `"direc
 ```
 /home/projects/2020prj0001/witsml/NoiseLog/*
 ``` 
-The aim of this scheme is to allow multiple types of output pushed to different sub-directories. Each output type can have multiple interptation attributes, for example the Noise Log case above will have 4 attributes, the total RMS and the 3 noise log total energy cuts.
+The aim of this scheme is to allow multiple types of output pushed to different sub-directories. Each output type can have multiple interptation attributes, for example the Noise Log case above will have 4 attributes: the total RMS and the 3 noise log total energy cuts.
 
