@@ -47,3 +47,42 @@ EXECUTE IN PARALLEL USING 128 ASYNCHRONOUS PROCESSES
 ### A brief aside on `"ncpu"`
 When working with a new hardware configuration for the first time, it is worth testing each of the steps carefully. In particular the ingestion step is dominated by the file i/o, whereas the signal processing chain is dominated by compute. Depending on the design, your system may be very efficient at multiple asynchronous file i/o operations (so you can push up `"ncpu"` for step 1) or could be very poor at this (in which case `"ncpu"` set to 1 can be fastest as there is no risk of bottlenecking the file i/o). This is completely unrelated to the performance in step 2, where `"ncpu"` is usually best set to equal the number of processors available, subject to available memory per compute node. So even in the case of a single-system run like `"CASE00.py"` it is useful to have separate system configurations available for each step.
 
+### Additional parameters for strain-rate processing
+When the data is ingested, we recover additional information. When working with SEG-Y files as the base storage, we always recover the information about the distance along the fibre and the frequency of the strainrate sampling (the pulse repetition frequency). However, with other file formats we have found this data can be separated from the archive in separate filesand so does not get ingested. This means that there is a `"measured_depth"` option, which gives the name of a file containing hte distance-along-fibre information, this file must be located in the `"data"` directory. If you have ingested with a **distpy** ingester this file will always be present and named `"measured_depth.py"`. Similarly, the pulse repetition frequency is given in this configuration via the `"prf"` attribute. 
+
+
+For small memory devices (both Edge and Serverless Functions tend to fall into this category) an array-size limiter can be applied using the `"BOX_SIZE"` we note that this only applies to a sub-set of the available operations. The `"fft"` and `"multiple_calcs"` commands are fully supported for small memory devices, with more complicated workflows and particularly those involving 2D Fourier transforms we recommend testing carefully. There can be significant performance gains from setting the `"BOX_SIZE"` even on large memory devices, this comes down to the efficiency of the underlying python numerical libraries such as **numpy**, the number `500` in the example below is efficient in most cases.
+
+The final item, `"config"`, gives an explicit path to the location of the signal processing configuration. The use of an explicit path here, even though the example places the file in the project location, is to allow a central store of standardized signal processing flows to be used. 
+
+To clarify the JSON:
+```
+{
+    "in_drive": "/scratch/myusername",
+    "out_drive": "/home/projects/",
+    "project": "2020prj0001",
+    "data": "sgy_data",
+    "results": "witsml",
+    "parallel_flag": 1,
+    "ncpu": 32,
+    "measured_depth": "measured_depth.npy",
+    "prf": 10000,
+    "BOX_SIZE": 500,
+    "config": "/home/projects/2020prj0001/config/strainrate2summary.json"
+}
+```
+translates to the instructions:
+```
+INCOMING DATA:    /scratch/myusername/2020prj0001/sgy_data/*
+OUTGOING RESULTS: /home/projects/2020prj0001/witsml/*
+EXECUTE IN PARALLEL USING 32 ASYNCHRONOUS PROCESSES
+
+THE DISTANCE-ALONG-FIBRE FOR EACH POINT IN X IS GIVEN IN /scratch/myusername/2020prj0001/sgy_data/measured_depth.npy
+THE PULSE-REPETITION-FREQUENCY IS 10000 Hz
+FOR EFFICIENCY, WHERE AVAILABLE, PROCESS IN BATCHES OF 500 TRACES 
+USING THE SIGNAL PROCESSING FLOW DESCRIBED IN /home/projects/2020prj0001/config/strainrate2summary.json
+```
+
+
+
+
