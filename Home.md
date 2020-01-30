@@ -3,7 +3,7 @@ This module is intended to accelerate development of Distributed Acoustic Sensin
 
 This module is intended to lower the bar for researchers interested in developing their own DAS data analytics systems and workflows.
 
-If you are new to **distpy** start by reading the [Basic Principles](https://github.com/Schlumberger/distpy/wiki/Basic-Principles-of-DAS-Interpretation-using-dispty), and then check out the discussion on [Directed Graphs](https://github.com/Schlumberger/distpy/wiki/Directed-graphs-for-DAS-interpretation) or jump straight into one of the Tutorials.
+If you are new to **distpy** start by reading the [Basic Principles](https://github.com/Schlumberger/distpy/wiki/Basic-Principles-of-DAS-Interpretation-using-dispty), and then check out the discussion on [Directed Graphs](https://github.com/Schlumberger/distpy/wiki/Directed-graphs-for-DAS-interpretation), the disection of `CASE00.py` or jump straight into one of the Tutorials.
 
 ## Installing distpy
 **distpy** is installed from packages at [pypi.org](https://pypi.org/project/distpy/) using pip install
