@@ -1,7 +1,10 @@
 # Welcome to the distpy wiki!
 This module is intended to accelerate development of Distributed Acoustic Sensing (DAS) analytics and interpretation. Often DAS comes with huge data volumes (typically 5km fibre will produce >450 Mb/s) and these data volumes can be overwhelming, particularly outside of geophysical applications.
 
-This module is intended to lower the bar for researchers interested in developing their own DAS data analytics systems and workflows.
+This module is intended to lower the bar for researchers interested in developing their own DAS data analytics systems and workflows. 
+Reproducibility of results is required to avoid ["doodle bugs"](https://eureka.slb.com:2149/doi/10.1190/1.1437076) and so the **distpy** module is designed to make signal processing flows readily transferrable as JSON files so that researchers can have their findings tested and verified. This is not so rich as the [Madagascar](https://library.seg.org/doi/full/10.1190/tle34111386.1) seismic project, which reasonable serves the geophysical community, but it aimed more at the community of flow assurance and well monitoring specialists who have less history of manipulating data that these volumes.
+
+It is a lightweight layer designed to sit within existing Cloud, Edge, Windows and Linux systems and is released under a permissive [MIT License](https://github.com/Schlumberger/distpy/blob/master/LICENSE) to engage the widest possible community.
 
 If you are new to **distpy** start by reading the [Basic Principles](https://github.com/Schlumberger/distpy/wiki/Basic-Principles-of-DAS-Interpretation-using-dispty), and then check out the discussion on [Directed Graphs](https://github.com/Schlumberger/distpy/wiki/Directed-graphs-for-DAS-interpretation), the [disection of `CASE00.py`](https://github.com/Schlumberger/distpy/wiki/The-disection-of-CASE00.py) or jump straight into one of the Tutorials.
 
