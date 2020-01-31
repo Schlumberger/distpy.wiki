@@ -18,9 +18,7 @@ This environment is now available to activate from within our `slurm` script. Wh
 ```
 #!/bin/sh
 #SBATCH -n 64
-#SBATCH --mem-per-core=2GB
-
 
 source activate /scratch/myusername/python_for_distpy
-
+python -m CASE01.py
 ```
