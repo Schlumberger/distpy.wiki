@@ -37,7 +37,7 @@ PROJECT_DRIVE = "/scratch/username/"
 ```
 This example will provide thumbnail pictures of the strain-rate data for the 5-200 Hz band that corresponds to the approximate bandwidth of many borehole seismic geophone and accelerometer tools.
 
-The JSON configuration for the signal processing is in the [`strainrate2thumbnail.json`](https://github.com/Schlumberger/distpy/blob/master/config_examples/strainrate2thumbnail.json)) example:
+The JSON configuration for the signal processing is in the [`strainrate2thumbnail.json`](https://github.com/Schlumberger/distpy/blob/master/config_examples/strainrate2thumbnail.json) example:
 ```
 {
 "command_list" :
