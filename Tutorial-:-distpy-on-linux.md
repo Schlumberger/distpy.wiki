@@ -37,7 +37,7 @@ PROJECT_DRIVE = "/scratch/username/"
 ```
 This example will provide thumbnail pictures of the strain-rate data for the 5-200 Hz band that corresponds to the approximate bandwidth of many borehole seismic geophone and accelerometer tools.
 
-The JSON configuration for the signal processing is in the [`strainrate2thumbnail.json` example](https://github.com/Schlumberger/distpy/blob/master/config_examples/strainrate2thumbnail.json)):
+The JSON configuration for the signal processing is in the [`strainrate2thumbnail.json`](https://github.com/Schlumberger/distpy/blob/master/config_examples/strainrate2thumbnail.json)) example:
 ```
 {
 "command_list" :
@@ -61,5 +61,5 @@ This workflow does not require any post-processing, so in [`CASE00.py`](https://
     #distpy.controllers.parallel_plots.main(configPlots)
 ```
 
-Finally, make sure that the ingestion JSON configuration file has the correct in and out directories (see [sgyConfig.json](https://github.com/Schlumberger/distpy/blob/master/config_examples/sgyConfig.json) for an example. More information on this file is given in the [Cloud tutorial.](https://github.com/Schlumberger/distpy/wiki/Tutorial-:--distpy-on-cloud#step-2-create-or-locate-configuation-files)
+Finally, make sure that the ingestion JSON configuration file has the correct in and out directories (see [`sgyConfig.json`](https://github.com/Schlumberger/distpy/blob/master/config_examples/sgyConfig.json) for an example. More information on this file is given in the [Cloud tutorial.](https://github.com/Schlumberger/distpy/wiki/Tutorial-:--distpy-on-cloud#step-2-create-or-locate-configuation-files)
 
