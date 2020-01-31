@@ -25,5 +25,5 @@ def hello_gcs(event, context):
 ``` 
 Create the function and test it. The output logs should include the printed version number.
 ## Building a serverless processing pipeline
-When setting up **distpy** as a fully pipeline we breakdown the steps and put the [`workers`](https://github.com/Schlumberger/distpy/tree/master/distpy/workers) inside the serverless functions, triggered by storage buckets. 
+When setting up **distpy** as a full processing pipeline we breakdown the steps and put the [`workers`](https://github.com/Schlumberger/distpy/tree/master/distpy/workers) inside the serverless functions, triggered by storage buckets. 
  
