@@ -27,3 +27,5 @@ The first 3 items are of interest to us now.
 informs **distpy** that we want to write documentation corresponding to this workflow, rather than bulk processing lots of data chunks. 
 
 When this mode is selected, a [LaTeX](https://www.latex-project.org/) document is generated which can be used as a Technical Appendix, outlining the keywords in the workflow and all their attributes. Additionally a dot language graph is generated corresponding to the flow.
+
+The document and the associated graph in *.gv format appears in the `"out_directory"` for the processing.
