@@ -32,4 +32,4 @@ The document and the associated graph in *.gv format appears in the `"out_direct
 ```
 dot config.gv -Tpng -o config.png
 ```
-
+To turn the document into a PDF you can use your favourite LaTeX compiler, [MiKTeX](https://miktex.org/download) is an example that can be deployed in lots of different hardware environments.
