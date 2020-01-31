@@ -28,4 +28,8 @@ informs **distpy** that we want to write documentation corresponding to this wor
 
 When this mode is selected, a [LaTeX](https://www.latex-project.org/) document is generated which can be used as a Technical Appendix, outlining the keywords in the workflow and all their attributes. Additionally a dot language graph is generated corresponding to the flow.
 
-The document and the associated graph in *.gv format appears in the `"out_directory"` for the processing.
+The document and the associated graph in *.gv format appears in the `"out_directory"` for the processing. There is a placeholder in the LaTeX for a *.png image generated from the *.gv graph. This is done using [dot](https://www.graphviz.org/) and the command:
+```
+dot config.gv -Tpng -o config.png
+```
+
