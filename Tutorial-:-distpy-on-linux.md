@@ -61,5 +61,5 @@ This workflow does not require any post-processing, so in [`CASE00.py`](https://
     #distpy.controllers.parallel_plots.main(configPlots)
 ```
 
-Finally, make sure that the ingestion JSON configuration file has the correct in and out directories (see [`sgyConfig.json`](https://github.com/Schlumberger/distpy/blob/master/config_examples/sgyConfig.json) for an example. More information on this file is given in the [Cloud tutorial.](https://github.com/Schlumberger/distpy/wiki/Tutorial-:--distpy-on-cloud#step-2-create-or-locate-configuation-files)
+Finally, make sure that the ingestion JSON configuration file has the correct in and out directories (see [`sgyConfig.json`](https://github.com/Schlumberger/distpy/blob/master/config_examples/sgyConfig.json) for an example). More information on this file is given in the [Cloud tutorial.](https://github.com/Schlumberger/distpy/wiki/Tutorial-:--distpy-on-cloud#step-2-create-or-locate-configuation-files)
 
