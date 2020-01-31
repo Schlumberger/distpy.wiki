@@ -20,5 +20,7 @@ This environment is now available to activate from within our `slurm` script. Wh
 #SBATCH -n 64
 
 source activate /scratch/myusername/python_for_distpy
-python -m CASE01.py
+python CASE01.py
 ```
+
+Here we are using the example file `CASE01.py`
