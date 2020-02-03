@@ -30,4 +30,14 @@ If the file follows the PRODML style from Energistics, the result should look so
 /Acquisition/Raw[0]/RawData     (60000, 2486)
 /Acquisition/Raw[0]/RawDataTime     (60000,)
 ```
+This particular example doesn't show the pulse repetition frequency (PRF) or the depth spacing, but there is a depth axis called `LocusDepthPoint` and a time axis called `RawDataTime`, the `RawData` appears to be in (time,depth) ordering.
+
+## Recovering the necessary information
+We can get the PRF by differencing the first two samples in the time axis.
+Similarly we can get the depth axis by difference in the first two samples in the depth axis.
+To have a more robust approach, we will take the median difference between pairs of samples.
+
+In **distpy** the processing assumes (depth,time) ordering, so we will be swapping the ordering as we read.
+
+
 
