@@ -1,5 +1,5 @@
 # Correcting a hand-crafted JSON file to be machine-readable
-**distpy** uses configuration files to make it highly adaptable across hardware and highly flexible in terms of signal processing flows. The JSON format is human-readable text, but we would usually expect the JSON configurations to be constructed by UI rather than by hand.
+**distpy** uses configuration files to make it highly adaptable across hardware and highly flexible in terms of signal processing flows. The JSON format is human-readable text, but we would usually expect the JSON configurations to be constructed by UI rather than by hand. 
 
 Due to various "hidden" character types and different character sets, it can sometimes be the case that the JSON configuration files look correct when inspected in an editor but are nevertheless unreadable for python.
 
