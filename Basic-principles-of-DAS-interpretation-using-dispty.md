@@ -5,6 +5,24 @@ A JSON configuration file, describing a directed-graph network of signal process
 
 A second JSON configuration file sets the system and offers optimization options such as setting the target number of cpus (or threads). Separating the system configuration in this way makes the directed-graphs more transportable, so that a directed-graph designed on a laptop with, say, 30-seconds of data; can also be used at full-scale and in real-time on 24/7 continuous record systems.
 
+## The project structure
+A key concept in **distpy** is that processing is captured in projects. Conceptually the project can be thought of as a directory name. This directory name is used in the archive, in the processing space, and in the output space.
+
+For example, if we are working on linux using an on-prem filestore, the directories for the project `myProject` might be:
+```
+/archive/myProject/segy               - contains the strain-rate data in SEGY format
+/scratch/myProject/data               - contains results of ingesting data for fast processing
+/scratch/myProject/results/NoiseLog   - contains results of constructing Noise Logging FBE data 
+```
+Whereas on PC with an external `E:` SSD drive, the same project might have
+```
+E:\myProject\segy               - contains the strain-rate data in SEGY format
+C:\NotBackedUp\myProject\data               - contains results of ingesting data for fast processing
+C:\NotBackedUp\myProject\results\NoiseLog   - contains results of constructing Noise Logging FBE data 
+```
+
+
+
 ## What distpy is not
 **distpy** is not a high performance implementation. Enterprise implementations that target particular cloud architectures can consume the same directed-graph JSON files.
 
