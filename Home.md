@@ -22,3 +22,9 @@ On Linux
 ## References
 The origin story is captured in 
 [Williams, M.J., J. Le Calvez, T. Cuny, 2019. A cloud approach to processing distributed vibration measurements, 81st EAGE Conference and Exhibition 2019](http://earthdoc.eage.org/publication/publicationdetails/?publication=97783)
+
+Examples of papers where **distpy** was used to support the DAS processing:
+
+[Williams, M.J., J. Le Calvez, C. Wilson, A. Rodriguez-Herrera, 2019. Integrated geomechanical interpretation of hydraulic stimulation operations using distributed vibration sensing, URTEC](https://onepetro.org/conference-paper/URTEC-2019-184-MS)
+
+[Kortukov D., M. Williams, 2019. Fast-loop quantitative analysis of proppant distribution among perforation clusters, SPE-195219-MS.](https://onepetro.org/conference-paper/SPE-195219-MS)
