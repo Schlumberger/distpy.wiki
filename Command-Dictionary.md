@@ -12,27 +12,27 @@ Loading CSV files for DTS
 
 `xaxis` : A numpy vector of distances along the fibre
 
-default :None
+default : None
 
 `taxis` : A numpy vector of times associated with columns of data
 
-default :None
+default : None
 
 `directory_in` : The subdirectory from which to read data
 
-default :NONE
+default : NONE
 
 `directory_out` : The subdirectory where results will be written
 
-default :NONE
+default : NONE
 
 `filename` : A filename for read or write operations
 
-default :NONE
+default : NONE
 
 `args` : Arguments a passed through to the underlying math library
 
-default :None
+default : None
 
 This command cannot be used with GPU.
 
@@ -48,7 +48,7 @@ Index of the maximum value in each row or column.
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default :-1
+default : -1
 
 This command can be used with GPU.
 
@@ -58,23 +58,23 @@ Setup a Butterworth filter using scipy.signal.butter() and apply it using scipy.
 
 `order` : The order for a filter calculation such as the Butterworth filter
 
-default :5
+default : 5
 
 `type` : The type of a filter which can be lowpass, highpass, bandpass, or bandstop
 
-default :lowpass
+default : lowpass
 
 `padtype` : The type of end-effect control on a filter, see scipy.signal.filtfilt
 
-default :even
+default : even
 
 `prf` : The pulse repetition frequency in Hz (one over the time sample rate)
 
-default :10000
+default : 10000
 
 `freq` : A frequency in Hz
 
-default :200.0
+default : 200.0
 
 This command cannot be used with GPU.
 
@@ -84,27 +84,27 @@ Clip the data so that all subsequent operations operate on a small window.
 
 `xaxis` : A numpy vector of distances along the fibre
 
-default :None
+default : None
 
 `taxis` : A numpy vector of times associated with columns of data
 
-default :None
+default : None
 
 `xmin` : A minimum value on the x-axis
 
-default :None
+default : None
 
 `xmax` : A maximum value on the x-axis
 
-default :None
+default : None
 
 `tmin` : A minimum value on the time-axis
 
-default :None
+default : None
 
 `tmax` : A maximum value on the time-axis
 
-default :None
+default : None
 
 This command can be used with GPU.
 
@@ -114,11 +114,11 @@ Couting peaks in a signal using scipy.signal.find_peaks_cwt().
 
 `sta` : The short-term average window-length in samples
 
-default :50
+default : 50
 
 `lta` : The long-term average window-length in samples
 
-default :200
+default : 200
 
 This command cannot be used with GPU.
 
@@ -134,11 +134,11 @@ Simple differencing using the window_length as the offset.
 
 `window_length` : The length of a running mean window
 
-default :5
+default : 5
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default :-1
+default : -1
 
 This command can be used with GPU.
 
@@ -148,11 +148,11 @@ Downsampling to reduce the data size.
 
 `xsample` : The level of downsampling in the x-directioin
 
-default :1
+default : 1
 
 `tsample` : The level of downsampling in the time-direction
 
-default :1
+default : 1
 
 This command can be used with GPU.
 
@@ -168,7 +168,7 @@ Compute the Fast Fourier Transform (FFT) of the data along the requested axis.
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default :-1
+default : -1
 
 This command can be used with GPU.
 
@@ -190,19 +190,19 @@ Applies a 2D Gaussian blurring filter using signal.ndarray.gaussian_filter().
 
 `xsigma` : A standard deviation in the x-direction
 
-default :1.0
+default : 1.0
 
 `tsigma` : A standard deviation in the time direction
 
-default :1.0
+default : 1.0
 
 `xorder` : In a 2D filter this is the order in the x-direction
 
-default :5
+default : 5
 
 `torder` : In a 2D filter, this is the order in the t-direction
 
-default :5
+default : 5
 
 This command cannot be used with GPU.
 
@@ -212,7 +212,7 @@ Take the geometric mean of the input using scipy.stats.gmean().
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default :-1
+default : -1
 
 This command cannot be used with GPU.
 
@@ -222,7 +222,7 @@ Take the harmonic mean of the input using scipy.stats.hmean().
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default :-1
+default : -1
 
 This command cannot be used with GPU.
 
@@ -232,7 +232,7 @@ Compute the Inverse Fast Fourier Transform (IFFT) of the data along the requeste
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default :-1
+default : -1
 
 This command can be used with GPU.
 
@@ -242,7 +242,7 @@ Take the kurtosis of the input using scipy.stats.kurtosis(). Use k statistics to
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default :-1
+default : -1
 
 This command cannot be used with GPU.
 
@@ -260,7 +260,7 @@ Applies a 2D square median filter using ndimage.median_filter().
 
 `distance` : The number of samples in a median filter
 
-default :3
+default : 3
 
 This command cannot be used with GPU.
 
@@ -270,7 +270,7 @@ Take the mean of the input using numpy.mean().
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default :-1
+default : -1
 
 This command can be used with GPU.
 
@@ -286,11 +286,11 @@ Perform multiple calculations using the extra_numpy.reduced_mem() system.
 
 `low_freq` : A list of low frequency values for band-pass windows in Hz
 
-default :None
+default : None
 
 `high_freq` : A list of high frequency values for band-pass windows in Hz
 
-default :None
+default : None
 
 `func` : Either rms_from_fft or te_from_fft
 
@@ -302,7 +302,7 @@ The maximum peak-to-peak difference with the maximum and minimum separated by le
 
 `window_length` : The length of a running mean window
 
-default :5
+default : 5
 
 This command cannot be used with GPU.
 
@@ -312,11 +312,11 @@ Calculate the RMS energy between two frequencies.
 
 `low_freq` : A list of low frequency values for band-pass windows in Hz
 
-default :None
+default : None
 
 `high_freq` : A list of high frequency values for band-pass windows in Hz
 
-default :None
+default : None
 
 This command can be used with GPU.
 
@@ -332,11 +332,11 @@ A 1D running mean averaging filter, using the extra_numpy.running_mean().
 
 `window_length` : The length of a running mean window
 
-default :5
+default : 5
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default :0
+default : 0
 
 This command cannot be used with GPU.
 
@@ -346,7 +346,7 @@ Sums the data along the specified axis, reducing from 2D to 1D using numpy.sum()
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default :1
+default : 1
 
 This command can be used with GPU.
 
@@ -356,7 +356,7 @@ Take the skewness of the input using scipy.stats.skewn(). Eliminate bias and omi
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default :1
+default : 1
 
 This command cannot be used with GPU.
 
@@ -366,11 +366,11 @@ Short-term average (STA) divided by long-term average (LTA). This transform high
 
 `sta` : The short-term average window-length in samples
 
-default :50
+default : 50
 
 `lta` : The long-term average window-length in samples
 
-default :200
+default : 200
 
 This command cannot be used with GPU.
 
@@ -380,7 +380,7 @@ Take the standard deviation of the input using numpy.std().
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default :1
+default : 1
 
 This command can be used with GPU.
 
@@ -408,11 +408,11 @@ Construct a phase-velocity filter in 2D space. The input should be from the velo
 
 `min_velocity` : The minimum phase velocity
 
-default :1400
+default : 1400
 
 `max_velocity` : The maximum phase velocity
 
-default :1600
+default : 1600
 
 This command cannot be used with GPU.
 
@@ -422,15 +422,15 @@ This command cannot be used with GPU.
 
 `xdir` : Wiener filter length in the x-direction
 
-default :5
+default : 5
 
 `tdir` : Wiener filter length in the t-direction
 
-default :5
+default : 5
 
 `noisePower` : The noise power in the Wiener filter
 
-default :None
+default : None
 
 This command cannot be used with GPU.
 
@@ -440,23 +440,23 @@ Write out to the WITSML/FBE format, suitable for loading into viewers such as Te
 
 `directory_out` : The subdirectory where results will be written
 
-default :NONE
+default : NONE
 
 `xaxis` : A numpy vector of distances along the fibre
 
-default :None
+default : None
 
 `data_style` : A string identifier for the data inside the WITSML file
 
-default :NONE
+default : NONE
 
 `low_freq` : A list of low frequency values for band-pass windows in Hz
 
-default :None
+default : None
 
 `high_freq` : A list of high frequency values for band-pass windows in Hz
 
-default :None
+default : None
 
 `labels` : A list of column headers
 
