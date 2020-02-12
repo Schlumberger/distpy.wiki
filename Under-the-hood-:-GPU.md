@@ -2,7 +2,7 @@
 The strategy for supporting GPU in **distpy** is to rely on the **numpy** compatible [cupy](https://docs-cupy.chainer.org/en/stable/overview.html) package.
 
 
-Currently only a subset of commands in the signal-processing directed graphs are available for GPU. The `to_gpu` command is used to turn the input stream into data on the GPU, and the `from_gpu' is used to take results from the GPU back into **numpy** arrays. 
+Currently only a subset of commands in the signal-processing directed graphs are available for GPU. The `to_gpu` command is used to turn the input stream into data on the GPU, and the `from_gpu` is used to take results from the GPU back into **numpy** arrays. 
 
 When data is on the GPU the subsequent commands will attempt to execute on the GPU. When no GPU exists, the `to_gpu` and `from_gpu` commands have no effect. This allows flows designed for a GPU environment to be tested on a CPU without modification.
 
