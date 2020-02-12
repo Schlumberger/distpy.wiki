@@ -8,7 +8,7 @@ When data is on the GPU the subsequent commands will attempt to execute on the G
 
 Currently it is left to the creator of the command JSON to make sure that only GPU-enabled commands are sent GPU data. Your script will fail if you attempt to run a non-GPU-enabled command on a GPU.
 
-
+## End-User Perspective
 As an example, here is the `strainrate2noiselog.json` example with GPU enabled:
 ```
 
@@ -46,3 +46,4 @@ The first `from_gpu` command is taking the results from command 3 (the 'rms_from
 The `write_witsml` command is not available on GPU and is use to write out results to the WITSML FBE format. This command takes the two results, which are now on the CPU, and performs the write operation.
 
 
+## Developer perspective
