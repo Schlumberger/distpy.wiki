@@ -47,3 +47,33 @@ The `write_witsml` command is not available on GPU and is use to write out resul
 
 
 ## Developer perspective
+From a development perspective, the GPU support is provided by [`agnostic.py`](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/agnostic.py). Since **cupy** can only be installed onto a CUDA installation, we need to cater for situations where **cupy** is not available.
+
+```
+try:
+    import cupy as cp
+except:
+    import distpy.calc.cupy_facade as cp
+```
+
+The [`cupy_facade.py`](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/cupy_facade.py) implements only the **cupy** `get_array_module()` function to return **numpy** and has null implementations for the `asarray()` and `asnumpy()` operations.
+
+### Extending the pub_command_set with a GPU compatible command
+The steps for extending the command set are:
+1. Add a function to 'extra_numpy.py' to do the new calculation.
+2. Add a class inheriting from `BasicCommand` to `pub_command_set.py`
+
+**`extra_numpy.py` agnostic functions**
+
+If this is a straight-forward port of a **numpy** function, the naming convention in **distpy** is to call it `agnostic_{original_name}`. For new algorithms the convention is to give them unique names that reflect the algorithm's purpose.
+
+A global instantiation `GPU_CPU = agnostic.agnostic()` sets up the system so that `GPU_CPU` can be used as one would use **cupy** to make [agnostic functions](https://docs-cupy.chainer.org/en/stable/tutorial/basic.html#how-to-write-cpu-gpu-agnostic-code).
+
+The following example shows how `extra_numpy.py` implements a CPU/GPU agnostic version of `abs()`:
+```
+def agnostic_abs(x):
+    xp = GPU_CPU.get_numpy(x)
+    return xp.abs(x)
+```
+
+
