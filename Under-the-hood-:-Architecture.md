@@ -17,5 +17,5 @@ Distributed Acoustic Sensing (DAS) data is huge and currently is recorded in a w
 
 * To provide CPU-enabled signal processing we chose the python cupy package
 
-In **distpy** we break the process into **ingestion** and **processing**. These can be executed in a single script as in the `CASE00.py` example, or they can be separated in time and space, executed independently on different hardware.
+In **distpy** we break the workflow into **ingestion** and **processing**. These can be executed in a single script as in the `CASE00.py` example, or they can be separated in time and space, executed independently on different hardware.
  
