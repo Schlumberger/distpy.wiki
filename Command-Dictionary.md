@@ -6,36 +6,6 @@ processing flow.
 
 This command cannot be used with GPU.
 
-## load_data
-
-Loading CSV files for DTS
-
-`xaxis` : A numpy vector of distances along the fibre
-
-default : None
-
-`taxis` : A numpy vector of times associated with columns of data
-
-default : None
-
-`directory_in` : The subdirectory from which to read data
-
-default : NONE
-
-`directory_out` : The subdirectory where results will be written
-
-default : NONE
-
-`filename` : A filename for read or write operations
-
-default : NONE
-
-`args` : Arguments a passed through to the underlying math library
-
-default : None
-
-This command cannot be used with GPU.
-
 ## abs
 
 Take the absolute value of the input
