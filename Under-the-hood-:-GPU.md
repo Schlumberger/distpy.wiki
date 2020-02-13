@@ -9,7 +9,7 @@ When data is on the GPU the subsequent commands will attempt to execute on the G
 Currently it is left to the creator of the command JSON to make sure that only GPU-enabled commands are sent GPU data. Your script will fail if you attempt to run a non-GPU-enabled command on a GPU.
 
 ## End-User Perspective
-As an example, here is the `strainrate2noiselog.json` example which has GPU enabled:
+As an example, here is the [`strainrate2noiselog.json`](https://github.com/Schlumberger/distpy/blob/master/config_examples/strainrate2noiselog.json) example which has GPU enabled:
 ```
 
 {
