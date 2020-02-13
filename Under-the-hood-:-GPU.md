@@ -58,7 +58,8 @@ except:
 
 The [`cupy_facade.py`](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/cupy_facade.py) implements only the **cupy** `get_array_module()` function to return **numpy** and has null implementations for the `asarray()` and `asnumpy()` operations.
 
-### Extending the pub_command_set with a GPU compatible command
+### Extending the [pub_command_set](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/pub_command_set.py)
+ with a GPU compatible command
 The steps for extending the command set are:
 1. Add a function to [`extra_numpy.py`](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/extra_numpy.py) to do the new calculation.
 2. Add a class inheriting from `BasicCommand` to [`pub_command_set.py`](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/pub_command_set.py)
