@@ -60,16 +60,16 @@ The [`cupy_facade.py`](https://github.com/Schlumberger/distpy/blob/master/distpy
 
 ### Extending the pub_command_set with a GPU compatible command
 The steps for extending the command set are:
-1. Add a function to 'extra_numpy.py' to do the new calculation.
-2. Add a class inheriting from `BasicCommand` to `pub_command_set.py`
+1. Add a function to [`extra_numpy.py`](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/extra_numpy.py) to do the new calculation.
+2. Add a class inheriting from `BasicCommand` to [`pub_command_set.py`](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/pub_command_set.py)
 
-**`extra_numpy.py` agnostic functions**
+**[`extra_numpy.py`](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/extra_numpy.py) agnostic functions**
 
 If this is a straight-forward port of a **numpy** function, the naming convention in **distpy** is to call it `agnostic_{original_name}`. For new algorithms the convention is to give them unique names that reflect the algorithm's purpose.
 
 A global instantiation `GPU_CPU = agnostic.agnostic()` sets up the system so that `GPU_CPU` can be used as one would use **cupy** to make [agnostic functions](https://docs-cupy.chainer.org/en/stable/tutorial/basic.html#how-to-write-cpu-gpu-agnostic-code).
 
-The following example shows how `extra_numpy.py` implements a CPU/GPU agnostic version of `abs()`:
+The following example shows how [`extra_numpy.py`](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/extra_numpy.py) implements a CPU/GPU agnostic version of `abs()`:
 ```
 def agnostic_abs(x):
     xp = GPU_CPU.get_numpy(x)
