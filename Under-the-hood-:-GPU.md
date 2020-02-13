@@ -49,6 +49,7 @@ The `write_witsml` command is not available on GPU and is use to write out resul
 ## Developer perspective
 From a development perspective, the GPU support is provided by [`agnostic.py`](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/agnostic.py). Since **cupy** can only be installed onto a CUDA installation, we need to cater for situations where **cupy** is not available.
 
+The following code enables this behaviour:
 ```
 try:
     import cupy as cp
