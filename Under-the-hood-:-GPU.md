@@ -66,6 +66,8 @@ The steps for extending the command set are:
 
 **[`extra_numpy.py`](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/extra_numpy.py) agnostic functions**
 
+Refer to the [**cupy** comparison table](https://docs-cupy.chainer.org/en/stable/reference/comparison.html) to determine whether your algorithm can offer GPU support.
+
 If this is a straight-forward port of a **numpy** function, the naming convention in **distpy** is to call it `agnostic_{original_name}`. For new algorithms the convention is to give them unique names that reflect the algorithm's purpose.
 
 A global instantiation `GPU_CPU = agnostic.agnostic()` sets up the system so that `GPU_CPU` can be used as one would use **cupy** to make [agnostic functions](https://docs-cupy.chainer.org/en/stable/tutorial/basic.html#how-to-write-cpu-gpu-agnostic-code).
@@ -75,6 +77,37 @@ The following example shows how [`extra_numpy.py`](https://github.com/Schlumberg
 def agnostic_abs(x):
     xp = GPU_CPU.get_numpy(x)
     return xp.abs(x)
+```
+
+The command in [`pub_command_set.py`](https://github.com/Schlumberger/distpy/blob/master/distpy/calc/pub_command_set.py)
+ should implement `isGPU()` to return `True`. Currently this just affects the documentation, but in the future this could also be used to validate JSON directed-graph schemes.
+```
+class AbsCommand(BasicCommand):
+    def __init__(self,command, jsonArgs):
+        super().__init__(command, jsonArgs)
+
+    def docs(self):
+        docs={}
+        docs['one_liner']="Take the absolute value of the input"
+        return docs
+
+    def isGPU(self):
+        return True
+
+    def execute(self):
+        self._result = extra_numpy.agnostic_abs(self._previous.result())
+```
+
+The final step is to add the command into the `KnownCommands()`
+```
+def KnownCommands(knownList):
+    knownList['NONE']           = BasicCommand
+    knownList['data']           = DataLoadCommand
+    knownList['abs']            = AbsCommand
+    knownList['argmax']         = ArgmaxCommand
+    ...
+    knownList['write_witsml']   = WriteWITSMLCommand
+    return knownList    
 ```
 
 
