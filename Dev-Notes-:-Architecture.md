@@ -39,7 +39,7 @@ The example multiprocessing controllers for the ingestion are in the `ingesters`
 To handle the wide range of archive storage types and file formats we chose **ingestion** to an intermediate format of stored **numpy** arrays. 
 
 ### The project 
-In **distpy** the _`{project}`_ can be viewed as an intermediate directory. It sits between a _`{storage_location}`_ and a directory _`{location}`_. The structures are captured in the JSON configuration for hardware and storage, as explained in [the disection of `CASE00.py`](https://github.com/Schlumberger/distpy/wiki/The-disection-of-CASE00.py).
+In **distpy** the _`{project}`_ can be viewed as an intermediate directory. It sits between a _`{storage_location}`_ and a directory _`{location}`_. The structures are captured in the JSON configuration for hardware and storage, as explained in [the disection of `CASE00.py`](https://github.com/Schlumberger/distpy/wiki/Reference-:-The-disection-of-CASE00.py).
 
 The ingestion, being separated from the signal processing, allows for an `in_drive` with a `data` location and an `out_drive` with a `results` location. These can be on separate filestores. A similar approach is used for the JSON configuration for hardware and storage for the signal processing. Clearly in most situations the `in_drive` and `data` for the signal processing would match the `out_drive` and `results` from an earlier ingestion. This also means that you can use **distpy** just for signal processing, if you have your own ingestion codes that provide the data in suitable chunks.
  
