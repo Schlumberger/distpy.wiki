@@ -6,7 +6,7 @@ Reproducibility of results is required to avoid ["doodle bugs"](https://pubs.geo
 
 It is a lightweight layer designed to sit within existing [Cloud](https://github.com/Schlumberger/distpy/wiki/Tutorial-:--distpy-on-cloud), Edge, [Windows](https://github.com/Schlumberger/distpy/wiki/Tutorial-:-dispty-on-windows) and [Linux](https://github.com/Schlumberger/distpy/wiki/Tutorial-:-distpy-on-linux) systems and is released under a permissive [MIT License](https://github.com/Schlumberger/distpy/blob/master/LICENSE) to engage the widest possible community.
 
-If you are new to **distpy** start by reading the [Basic Principles](https://github.com/Schlumberger/distpy/wiki/Basic-Principles-of-DAS-Interpretation-using-dispty), and then check out the discussion on [Directed Graphs](https://github.com/Schlumberger/distpy/wiki/Directed-graphs-for-DAS-interpretation), the [disection of `CASE00.py`](https://github.com/Schlumberger/distpy/wiki/The-disection-of-CASE00.py) or jump straight into one of the Tutorials.
+If you are new to **distpy** start by reading the [Basic Principles](https://github.com/Schlumberger/distpy/wiki/Basic-Principles-of-DAS-Interpretation-using-dispty), and then check out the discussion on [Directed Graphs](https://github.com/Schlumberger/distpy/wiki/Reference-:-Directed-graphs-for-DAS-interpretation), the [disection of `CASE00.py`](https://github.com/Schlumberger/distpy/wiki/Reference-:-The-disection-of-CASE00.py) or jump straight into one of the Tutorials.
 
 ## Installing distpy
 **distpy** is installed from packages at [pypi.org](https://pypi.org/project/distpy/) using pip install
@@ -18,6 +18,11 @@ On Windows
 On Linux
 
 `pip install distpy`
+
+## Documentation
+The documentation in this Wiki has a prefix-based naming convention:
+* **User Tutorial** : provides examples of installation on different platforms and some introductory signal-processing schemes to aid familiarisation.
+* **Dev Tutorial** : gives examples of extending **distpy**
 
 ## References
 The origin story is captured in 
