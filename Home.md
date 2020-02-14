@@ -21,8 +21,11 @@ On Linux
 
 ## Documentation
 The documentation in this Wiki has a prefix-based naming convention:
+* **Command Dictionary** : is a dictionary of all the commands available for signal processing, this document is indexed by the sidebar to the right.
 * **User Tutorial** : provides examples of installation on different platforms and some introductory signal-processing schemes to aid familiarisation.
+* **Reference** : guides explain some of the what and how, they are background information aimed at both users and developers.
 * **Dev Tutorial** : gives examples of extending **distpy**
+* **Dev Notes** : are guides to architectural and implementation choices made in **distpy** development
 
 ## References
 The origin story is captured in 
