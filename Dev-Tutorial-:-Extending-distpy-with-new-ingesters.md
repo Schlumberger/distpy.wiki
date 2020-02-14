@@ -70,10 +70,52 @@ and in our example the result was:
 PRF =  10000.0
 dx =  2.5509910583496094
 ```
-We can now see that this file contains 6 seconds of data, and we have the information we need to extend the 
+We can now see that this file contains 6 seconds of data, and we have the information we need to extend the `h5_helpers.py`
+
+First we detect this file type by recognizing the header descriptors for time, depth and data:
+```
+```
+Then we add the function code to read the file
+```
+def type1_h5(readObj, basepath):
+    depths = readObj['/Acquisition/FacilityCalibration[0]/Calibration[0]/LocusDepthPoint']
+    times  = readObj['/Acquisition/Raw[0]/RawDataTime']
+    
+    # The data can be large - so don't read it all into memory at once.
+    data_name = '/Acquisition/Raw[0]/RawData'
+
+    time_vals = numpy.zeros((times.shape[0]))
+    for a in range(times.shape[0]):
+        time_vals[a] = times[a]*1e-6
+    prf = numpy.round(1.0/numpy.mean(time_vals[1:]-time_vals[:-1]))
 
 
-In **distpy** the processing assumes (depth,time) ordering, so we will be swapping the ordering as we read.
+    depth_vals = numpy.zeros((depths.shape[0]))
+    for a in range(depths.shape[0]):
+        tuple_val = depths[a]
+        depth_vals[a] = tuple_val[1]
+    numpy.save(os.path.join(basepath,'measured_depth.npy'),depth_vals)
+
+    unixtime = int(time_vals[0])
+    print(str(unixtime))
+
+    # How many 1 second files to write from this HDF5
+    nsecs = int(times.shape[0]]/prf)
+    ii=0
+    for a in range(nsecs):
+        fname = str(int(unixtime+a))+'.npy'
+        fullPath = os.path.join(basepath,fname)
+        if not os.path.exists(fullPath):
+            # In distpy the processing assumes (depth,time) ordering, so we will be swapping the ordering as we read.
+            numpy.save(fullPath,readObj[data_name][ii:ii+prf,:].transpose())
+        else:
+            print(fullPath,' exists, assuming restart run and skipping.')
+        ii+=1
+```
+
+This way the new reader is available via the generic 'ingest_h5' function. 
+
+
 
 
 
