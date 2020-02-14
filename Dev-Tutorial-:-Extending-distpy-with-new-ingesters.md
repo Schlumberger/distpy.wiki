@@ -32,10 +32,30 @@ If the file follows the PRODML style from Energistics, the result should look so
 ```
 This particular example doesn't show the pulse repetition frequency (PRF) or the depth spacing, but there is a depth axis called `LocusDepthPoint` and a time axis called `RawDataTime`, the `RawData` appears to be in (time,depth) ordering.
 
-## Recovering the necessary information
+## Recovering time and depth axes
+We print a couple of values from the `LocusDepthPoint` and the `RawDataTime` to understand their format:
+```
+depths = readObj['/Acquisition/FacilityCalibration[0]/Calibration[0]/LocusDepthPoint']
+times = readObj['/Acquisition/Raw[0]/RawDataTime']
+
+print(depths[:2])
+print(times[:2])
+```
+The example will be something like:
+```
+[(0, 0.        ,  0.  ) (1, 2.55099106, 16.17)]
+[1571223853164308 1571223853164408]
+```
+Here we recognize that the spatial sampling in metres is given by the second value in a tuple from `LocusDepthPoint` and the time in microseconds is given as an integer in `RawDataTime`
+
 We can get the PRF by differencing the first two samples in the time axis.
 Similarly we can get the depth axis by difference in the first two samples in the depth axis.
 To have a more robust approach, we will take the median difference between pairs of samples.
+
+The following code allows this:
+
+
+
 
 In **distpy** the processing assumes (depth,time) ordering, so we will be swapping the ordering as we read.
 
