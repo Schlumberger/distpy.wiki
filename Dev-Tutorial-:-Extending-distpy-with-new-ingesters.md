@@ -50,11 +50,27 @@ Here we recognize that the spatial sampling in metres is given by the second val
 
 We can get the PRF by differencing the first two samples in the time axis.
 Similarly we can get the depth axis by difference in the first two samples in the depth axis.
-To have a more robust approach, we will take the median difference between pairs of samples.
+To have a more robust approach, we will take the mean difference between pairs of samples.
 
 The following code allows this:
+```
+time_vals = numpy.zeros((times.shape[0]))
+for a in range(times.shape[0]):
+    time_vals[a] = times[a]*1e-6
+print('PRF = ',numpy.round(1.0/numpy.mean(time_vals[1:]-time_vals[:-1])))
 
-
+depth_vals = numpy.zeros((depths.shape[0]))
+for a in range(depths.shape[0]):
+    tuple_val = depths[a]
+    depth_vals[a] = tuple_val[1]
+print('dx = ',numpy.mean(depth_vals[1:]-depth_vals[:-1]))
+```
+and in our example the result was:
+```
+PRF =  10000.0
+dx =  2.5509910583496094
+```
+We can now see that this file contains 6 seconds of data, and we have the information we need to extend the 
 
 
 In **distpy** the processing assumes (depth,time) ordering, so we will be swapping the ordering as we read.
