@@ -72,8 +72,25 @@ dx =  2.5509910583496094
 ```
 We can now see that this file contains 6 seconds of data, and we have the information we need to extend the `h5_helpers.py`
 
-First we detect this file type by recognizing the header descriptors for time, depth and data:
+First we detect this file type by recognizing the header descriptors for time, depth and data - by adding what we've learned so far to the `ingest_h5` function as a new type:
 ```
+def ingest_h5(filename,basepath):
+    readObj = h5py.File(filename,'r')
+    
+    # TYPE 0:
+    depth = 'depth' in readObj
+    #time  = '/Acquisition/Raw[0]/RawDataTime' in readObj
+    data  = 'data' in readObj
+    if depth and data:
+        type0_h5(readObj,basepath,filename)
+    
+    # TYPE 1:
+    depth = '/Acquisition/FacilityCalibration[0]/Calibration[0]/LocusDepthPoint' in readObj
+    time  = '/Acquisition/Raw[0]/RawDataTime' in readObj
+    data  = '/Acquisition/Raw[0]/RawData' in readObj
+    if depth and time and data:
+        type1_h5(readObj,basepath)
+    readObj.close()
 ```
 Then we add the function code to read the file
 ```
