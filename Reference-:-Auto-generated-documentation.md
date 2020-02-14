@@ -20,7 +20,7 @@ In a **distpy** command configuration file, you will see something like:
 }
 ```
 
-This is the example we saw discussed in the [directed graphs example.](https://github.com/Schlumberger/distpy/wiki/Directed-graphs-for-DAS-interpretation)
+This is the example we saw discussed in the [directed graphs example.](https://github.com/Schlumberger/distpy/wiki/Reference-:-Directed-graphs-for-DAS-interpretation)
 
 The first 3 items are of interest to us now.
 `"document" : 1,`
