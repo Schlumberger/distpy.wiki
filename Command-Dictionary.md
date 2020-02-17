@@ -206,6 +206,18 @@ default : -1
 
 This command can be used with GPU.
 
+## keras
+
+Take the kurtosis of the input using scipy.stats.kurtosis(). Use k statistics to eliminate bias and omit any NaNs.
+
+`filename` : A filename for read or write operations
+
+default : NONE
+
+`train` : A dictionary containing training parameters for kera, e.g. {'epochs':150,'batch_size':10
+
+This command cannot be used with GPU.
+
 ## kurtosis
 
 Take the kurtosis of the input using scipy.stats.kurtosis(). Use k statistics to eliminate bias and omit any NaNs.
