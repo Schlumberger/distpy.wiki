@@ -218,6 +218,16 @@ default : NONE
 
 This command cannot be used with GPU.
 
+## kmeans
+
+Perform a KMeans clustering into a fixed number of clusters. Return the cluster number versus depth.
+
+`n_clusters` : The number of clusters to use when classifying the data
+
+default : 10
+
+This command cannot be used with GPU.
+
 ## kurtosis
 
 Take the kurtosis of the input using scipy.stats.kurtosis(). Use k statistics to eliminate bias and omit any NaNs.
