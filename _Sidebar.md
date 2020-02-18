@@ -17,6 +17,7 @@
 [harmonic_mean](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#harmonic_mean)
 [ifft](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#ifft)
 [keras](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#keras)
+[kmeans](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#kmeans)
 [kurtosis](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#kurtosis)
 [macro](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#macro)
 [median_filter](https://github.com/Schlumberger/distpy/wiki/Command-Dictionary#median_filter)
