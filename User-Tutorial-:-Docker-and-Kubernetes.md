@@ -1,7 +1,7 @@
 # Running a processing flow using Docker and Kubernetes
 [Docker](https://docs.docker.com/) provides a more flexible approach to cloud than block-booking virtual machines (VMs). When processing very large datasets there can be cost and efficiency reasons for first estimating your usage and then directly booking VMs which you will use to the full. For out of the box scalability, however, the approach outlined here is better.
 ## What is [Docker](https://docs.docker.com/)?
-[Docker](https://docs.docker.com/) encapsulates your code in a single thread. It is lightweight in that it does not contain the whole operating system in the way that a VM does. The default approach to parallel in **distpy** is to us Python's `multiprocessing`, and the architecture level at which that happens is at the scope of a data-chunk. This means that we can simply encapsulate the [`workers`](https://github.com/Schlumberger/distpy/tree/master/distpy/workers) as separate [Docker](https://docs.docker.com/) containers. 
+[Docker](https://docs.docker.com/) encapsulates your code in a single thread. It is lightweight in that it does not contain the whole operating system in the way that a VM does. The default approach to parallel in **distpy** is to use Python's `multiprocessing`, and the architecture level at which that happens is at the scope of a data-chunk. This means that we can simply encapsulate the [`workers`](https://github.com/Schlumberger/distpy/tree/master/distpy/workers) as separate [Docker](https://docs.docker.com/) containers. 
 
 The other half of the equation is replacing the [`controllers`](https://github.com/Schlumberger/distpy/tree/master/distpy/controllers) and for this we use [Kubernetes](https://kubernetes.io/).
 
