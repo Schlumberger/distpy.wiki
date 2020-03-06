@@ -49,7 +49,7 @@ Configure distpy using docker_sgyConfig.json and use this configuration to inges
 This level of granularity means you would have one container for each SEGY files you want to ingest, followed by one container for each 1-second **numpy** file containing ingested strain-rate data. So the execution style is the same as achieved through the [`CASE00.py`](https://github.com/Schlumberger/distpy/blob/master/python_examples/CASE00.py) example. 
 
 We replace the `multiprocessing` by having a separate container where we previously had a separate thread.
-The other half of the equation is replacing the [`controllers`](https://github.com/Schlumberger/distpy/tree/master/distpy/controllers) the serve up the separate threads and for this we use [Kubernetes](https://kubernetes.io/) which orchestrates the lifecycles of the containers.
+The other half of the equation is replacing the [`controllers`](https://github.com/Schlumberger/distpy/tree/master/distpy/controllers) that served up the separate threads and for this we use [Kubernetes](https://kubernetes.io/) which orchestrates the lifecycles of the containers.
 
 ## What is [Kubernetes](https://kubernetes.io/)?
 [Kubernetes](https://kubernetes.io/) is an orchestrator for containers. Which means that it can take your containers and map them across your available hardware, tracking them and re-running any failed calculations, organizing everything. From the **distpy** perspective we need a flexible batch runner to fire off lots of instances of our containerized [`workers`](https://github.com/Schlumberger/distpy/tree/master/distpy/workers). So we are interested in the Kubernetes concept of [jobs run to completion](https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/).
