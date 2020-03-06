@@ -42,7 +42,7 @@ As a concrete example, you can test ingestion of a single SEGY file (see the Tut
             -c /scratch/myproject/config/docker_sgyConfig.json
             -m segy_ingest
 ```
-The `-v` option that comes before the image name [binds](https://docs.docker.com/storage/volumes/) the local `C:\NotBackedUp` folder on a Windows machine to the container's `/scratch`, the mapping creates a shared space that all containers could use. The options after the image name are based to the container when it is generated and so constitute the instructions:
+The `-v` option that comes before the image name [binds](https://docs.docker.com/storage/volumes/) the local `C:\NotBackedUp` folder on a Windows machine to the container's `/scratch`, the mapping creates a shared space that all containers could use. The options after the image name are inputs to the container when it is generated and so constitute the instructions:
 ```
 Configure distpy using docker_sgyConfig.json
 Use this configuration to ingest the segy file test.sgy 
