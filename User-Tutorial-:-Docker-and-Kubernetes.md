@@ -54,3 +54,25 @@ The other half of the equation is replacing the [`controllers`](https://github.c
 
 ## What is [Kubernetes](https://kubernetes.io/)?
 [Kubernetes](https://kubernetes.io/) is an orchestrator for containers. Which means that it can take your containers and map them across your available hardware, tracking them and re-running any failed calculations, organizing everything. From the **distpy** perspective we need a flexible batch runner to fire off lots of instances of our containerized [`workers`](https://github.com/Schlumberger/distpy/tree/master/distpy/workers). So we are interested in the Kubernetes concept of [jobs run to completion](https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/).
+
+
+First we will consider a basic pod that uses our Docker image
+```
+apiVersion : v1
+kind: Pod
+metadata:
+  name: distpy-job
+spec:
+  containers:
+  - name: distpy-container
+    image: distpy-python-app
+    args: ["-f FILE","-c JSON","-m MODULE"]
+    volumeMounts:
+    - name: scratch
+      mountPath: "/scratch"
+  volumes:
+  - name: scratch
+    hostPath:
+      path: "C:\\NotBackedUp"
+```
+Referencing back to the command-line SEGY ingestion above, we can see the Window's drive mapped to `/scratch` and the three arguments in their templated form.
