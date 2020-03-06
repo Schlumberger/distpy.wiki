@@ -20,10 +20,10 @@ The output should look like (additional missing-file messages will appear on non
 Using TensorFlow backend.
 usage: distpy-docker.py [-h] [-f FILE] [-c JSON] [-m MODULE]
 optional arguments:
-  -h, --help            show this help message and exit
-  -f FILE, --file FILE  write report to FILE
-  -c JSON, --config JSON read config from JSON
-  -m MODULE, --module MODULE select a processing module
+  -h,        --help            show this help message and exit
+  -f FILE,   --file    FILE    write report to FILE
+  -c JSON,   --config  JSON    read config from JSON
+  -m MODULE, --module  MODULE  select a processing module
 ```
 This basic example supports 4 commands in the `-m` option corresponding to the ingestion and processing high level workers used in the **distpy** system:
 ```
