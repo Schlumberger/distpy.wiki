@@ -47,7 +47,7 @@ The `-v` option that comes before the image name [binds](https://docs.docker.com
 Configure distpy using docker_sgyConfig.json
 Use this configuration to ingest the segy file test.sgy 
 ```
-This level of granularity means you would have one container for each SEGY files you want to ingest, followed by one container for each 1-second **numpy** file containing ingested strain-rate data. So the execution style is the same as achieved through the [`CASE00.py`](https://github.com/Schlumberger/distpy/blob/master/python_examples/CASE00.py) example. 
+This level of granularity means you would have one container for each of the SEGY files you want to ingest, followed by one container for each 1-second **numpy** file containing ingested strain-rate data. So the execution style is the same as achieved through the [`CASE00.py`](https://github.com/Schlumberger/distpy/blob/master/python_examples/CASE00.py) example. 
 
 We replace the `multiprocessing` by having a separate container where we previously had a separate thread.
 The other half of the equation is replacing the [`controllers`](https://github.com/Schlumberger/distpy/tree/master/distpy/controllers) that served up the separate threads and for this we use [Kubernetes](https://kubernetes.io/) which orchestrates the lifecycles of the containers.
