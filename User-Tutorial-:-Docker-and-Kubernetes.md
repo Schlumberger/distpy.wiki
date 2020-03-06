@@ -48,7 +48,7 @@ Configure distpy using docker_sgyConfig.json and use this configuration to inges
 ```
 This level of granularity means you would have one container for each SEGY files you want to ingest, followed by one container for each 1-second **numpy** file containing ingested strain-rate data. So the execution style is the same as achieved through the [`CASE00.py`](https://github.com/Schlumberger/distpy/blob/master/python_examples/CASE00.py) example. 
 
-We replace the `multiprocessing` by a separate container where we previously had a separate thread.
+We replace the `multiprocessing` by having a separate container where we previously had a separate thread.
 The other half of the equation is replacing the [`controllers`](https://github.com/Schlumberger/distpy/tree/master/distpy/controllers) the serve up the separate threads and for this we use [Kubernetes](https://kubernetes.io/) which orchestrates the lifecycles of the containers.
 
 ## What is [Kubernetes](https://kubernetes.io/)?
