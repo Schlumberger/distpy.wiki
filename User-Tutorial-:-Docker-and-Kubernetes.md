@@ -44,7 +44,8 @@ As a concrete example, you can test ingestion of a single SEGY file (see the Tut
 ```
 The `-v` option that comes before the image name [binds](https://docs.docker.com/storage/volumes/) the local `C:\NotBackedUp` folder on a Windows machine to the container's `/scratch`, the mapping creates a shared space that all containers could use. The options after the image name are based to the container when it is generated and so constitute the instructions:
 ```
-Configure distpy using docker_sgyConfig.json and use this configuration to ingest the segy file test.sgy 
+Configure distpy using docker_sgyConfig.json
+Use this configuration to ingest the segy file test.sgy 
 ```
 This level of granularity means you would have one container for each SEGY files you want to ingest, followed by one container for each 1-second **numpy** file containing ingested strain-rate data. So the execution style is the same as achieved through the [`CASE00.py`](https://github.com/Schlumberger/distpy/blob/master/python_examples/CASE00.py) example. 
 
