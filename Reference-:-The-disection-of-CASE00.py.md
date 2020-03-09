@@ -165,27 +165,25 @@ The example `plots.json' illustrates all the existing plotting features:
 "out_plot" : "ALL_BANDS",
 "plot_list" : [ 
  { "title_text" : "Band 0", "data" : "band_0-nyquist.npy", "colormap" : "UAVK" },
- { "title_text" : "Band 1", "data" : "band_01_2-10.npy", "colormap" : "magma" },
- { "title_text" : "Band 2", "data" : "band_02_10-50.npy", "colormap" : "cividis" },
- { "title_text" : "Band 3", "data" : "band_03_50-200.npy", "colormap" : "plasma" },
- { "title_text" : "Band 4", "data" : "band_04_200-500.npy", "colormap" : "viridis" } ]
+ { "title_text" : "Band 1", "data" : "band_01_200--1.npy", "colormap" : "magma" },
+ { "title_text" : "Band 2", "data" : "band_02_600--1.npy", "colormap" : "cividis" },
+ { "title_text" : "Band 3", "data" : "band_03_1000--1.npy", "colormap" : "plasma" },
 },
 {
 "plot_type" : "stack",
 "out_plot" : "STACK",
 "plot_list" : [ 
- { "title_text" : "Band 1", "data" : "band_01_2-10.npy", "colormap" : "viridis", "alpha" : "0.25"},
- { "title_text" : "Band 2", "data" : "band_02_10-50.npy", "colormap" : "plasma", "alpha" : "0.25"},
- { "title_text" : "Band 3", "data" : "band_03_50-200.npy", "colormap" : "inferno", "alpha" : "0.25"},
- { "title_text" : "Band 4", "data" : "band_04_200-500.npy", "colormap" : "magma", "alpha" : "0.25"} ]
+ { "title_text" : "Band 1", "data" : "band_01_200--1.npy", "colormap" : "viridis", "alpha" : "0.25"},
+ { "title_text" : "Band 2", "data" : "band_02_600--1.npy", "colormap" : "plasma", "alpha" : "0.25"},
+ { "title_text" : "Band 3", "data" : "band_03_1000--1.npy", "colormap" : "inferno", "alpha" : "0.25"} ]
 },
 {
 "plot_type" : "rgb",
 "out_plot" : "RGB",
 "plot_list" : [ 
- { "title_text" : "Band 1", "data" : "band_01_2-10.npy", "inverted" : "yes"},
- { "title_text" : "Band 2", "data" : "band_02_10-50.npy", "inverted" : "yes"},
- { "title_text" : "Band 4", "data" : "band_04_200-500.npy", "inverted" : "yes"} ]
+ { "title_text" : "Band 1", "data" : "band_01_200--1.npy", "inverted" : "yes"},
+ { "title_text" : "Band 2", "data" : "band_02_600--1.npy", "inverted" : "yes"},
+ { "title_text" : "Band 4", "data" : "band_04_1000--1.npy", "inverted" : "yes"} ]
 }
 ] 
 }
