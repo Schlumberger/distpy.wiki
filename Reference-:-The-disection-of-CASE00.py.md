@@ -68,7 +68,7 @@ To clarify, the following JSON:
     "measured_depth": "measured_depth.npy",
     "prf": 10000,
     "BOX_SIZE": 500,
-    "config": "/home/projects/2020prj0001/config/strainrate2summary.json"
+    "config": "/home/projects/2020prj0001/config/strainrate2noiselog.json"
 }
 ```
 translates to the instructions:
