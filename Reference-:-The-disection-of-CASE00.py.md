@@ -83,7 +83,7 @@ FOR EFFICIENCY, WHERE AVAILABLE, PROCESS IN BATCHES OF 500 TRACES
 USING THE SIGNAL PROCESSING FLOW DESCRIBED IN /home/projects/2020prj0001/config/strainrate2summary.json
 ```
 
-The example `strainrate2summmary.json` performs a Noise Log interpretation flow, which is covered in the [Azure tutorial](https://github.com/Schlumberger/distpy/wiki/Tutorial-:--distpy-on-cloud):
+The example `strainrate2noiselog.json` performs a Noise Log interpretation flow, which is covered in the [Azure tutorial](https://github.com/Schlumberger/distpy/wiki/User-Tutorial-:--distpy-on-cloud):
 
 ```
 {
