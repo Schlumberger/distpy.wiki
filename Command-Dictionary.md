@@ -20,6 +20,10 @@ Estimate the analytic signal using a locally filtered maximum likelihood method
 
 default : -1
 
+`freq` : A frequency in Hz or a wavenumber in 1/m
+
+default : 200.0
+
 `window_length` : The length of a filter window in samples
 
 default : 5
