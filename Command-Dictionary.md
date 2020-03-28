@@ -12,6 +12,20 @@ Take the absolute value of the input
 
 This command can be used with GPU.
 
+## analytic_signal
+
+Estimate the analytic signal using a locally filtered maximum likelihood method
+
+`axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
+
+default : -1
+
+`window_length` : The length of a filter window in samples
+
+default : 5
+
+This command can be used with GPU.
+
 ## argmax
 
 Index of the maximum value in each row or column.
@@ -21,6 +35,12 @@ Index of the maximum value in each row or column.
 default : -1
 
 This command can be used with GPU.
+
+## approx_vlf
+
+A weighted average focussed on the central trace, equivalent to a very low pass filter. The results approximate the very low frequency response in a robust way.
+
+This command cannot be used with GPU.
 
 ## butter
 
@@ -42,7 +62,7 @@ default : even
 
 default : 10000
 
-`freq` : A frequency in Hz
+`freq` : A frequency in Hz or a wavenumber in 1/m
 
 default : 200.0
 
@@ -102,7 +122,7 @@ This command can be used with GPU.
 
 Simple differencing using the window_length as the offset.
 
-`window_length` : The length of a running mean window
+`window_length` : The length of a filter window in samples
 
 default : 5
 
@@ -292,7 +312,7 @@ This command can be used with GPU.
 
 The maximum peak-to-peak difference with the maximum and minimum separated by less than the defined window_length. This reduces the data from 2D (x,t) to a trace (x).
 
-`window_length` : The length of a running mean window
+`window_length` : The length of a filter window in samples
 
 default : 5
 
@@ -322,7 +342,7 @@ This command can be used with GPU.
 
 A 1D running mean averaging filter, using the extra_numpy.running_mean().
 
-`window_length` : The length of a running mean window
+`window_length` : The length of a filter window in samples
 
 default : 5
 
