@@ -10,6 +10,16 @@ If you are new to **distpy** start by reading the [Basic Principles](https://git
 
 For a complete end-to-end example on field data, try the [Jupyter Notebook](https://github.com/Schlumberger/distpy/tree/master/jupyter_examples/ukgeos) that uses data made available by [UKGEOS Glasgow Observatory](https://www.ukgeos.ac.uk/glasgow/seismic-monitoring#downloads)
 
+Each of the other tutorials is a combination of an example deployment and an example workflow – all workflows can be executed on all deployment configurations, so hopefully what you need is there!
+1. [Printing the SEGY data as thumbnails – mixed with deployment on Linux](https://github.com/Schlumberger/distpy/wiki/User-Tutorial-:-distpy-on-linux)
+2. [Creating the classic Noise Log (mixed with how to deploy on Azure Databricks](https://github.com/Schlumberger/distpy/wiki/User-Tutorial-:--distpy-on-cloud)
+3. [Detecting events in the data (mixed with deployment on Windows](https://github.com/Schlumberger/distpy/wiki/User-Tutorial-:-dispty-on-windows)
+4. [“Hello World” with Google Cloud Functions](https://github.com/Schlumberger/distpy/wiki/User-Tutorial-:-serverless-distpy)
+5. [Writing your own controller (mixed with deployment on Docker and Kubernetes](https://github.com/Schlumberger/distpy/wiki/User-Tutorial-:-Docker-and-Kubernetes)
+
+
+
+
 ## Installing distpy
 **distpy** is installed from packages at [pypi.org](https://pypi.org/project/distpy/) using pip install
 
