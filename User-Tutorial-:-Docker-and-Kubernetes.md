@@ -56,7 +56,7 @@ The other half of the equation is replacing the [`controllers`](https://github.c
 [Kubernetes](https://kubernetes.io/) is an orchestrator for containers. Which means that it can take your containers and map them across your available hardware, tracking them and re-running any failed calculations, organizing everything. From the **distpy** perspective we need a flexible batch runner to fire off lots of instances of our containerized [`workers`](https://github.com/Schlumberger/distpy/tree/master/distpy/workers). So we are interested in the Kubernetes concept of [jobs run to completion](https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/).
 
 
-First we will consider a basic pod that uses our Docker image
+Consider a basic pod that uses our Docker image
 ```
 apiVersion : v1
 kind: Pod
