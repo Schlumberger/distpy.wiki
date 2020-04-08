@@ -12,6 +12,12 @@ Take the absolute value of the input
 
 This command can be used with GPU.
 
+## add
+
+Elementwise sum, the output data-type will be the same as that of the data entering in the in_uid.
+
+This command can be used with GPU.
+
 ## analytic_signal
 
 Estimate the analytic signal using a locally filtered maximum likelihood method
@@ -70,6 +76,10 @@ default : 10000
 
 default : 200.0
 
+`axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
+
+default : -1
+
 This command cannot be used with GPU.
 
 ## clip
@@ -99,6 +109,12 @@ default : None
 `tmax` : A maximum value on the time-axis
 
 default : None
+
+This command can be used with GPU.
+
+## conj
+
+Take the complex conjugate value of the input
 
 This command can be used with GPU.
 
@@ -262,6 +278,20 @@ default : -1
 
 This command cannot be used with GPU.
 
+## lin_transform
+
+Provide two scalars m and c, linearly transform the data y = m*data + c
+
+`m` : The slope of a linear transform (y = m*x + c)
+
+default : 1.0
+
+`c` : The intercept of a linear transform (y = m*x + c)
+
+default : 0.0
+
+This command can be used with GPU.
+
 ## macro
 
 Create a macro containing sub-commands
@@ -292,7 +322,7 @@ This command can be used with GPU.
 
 ## multiply
 
-Elementwise multiply, the output data-type will be the same as thaat of the data entering in the in_uid. This data is multiplied by data provided in the gather_uids
+Elementwise multiply, the output data-type will be the same as that of the data entering in the in_uid. This data is multiplied by data provided in the gather_uids
 
 This command can be used with GPU.
 
