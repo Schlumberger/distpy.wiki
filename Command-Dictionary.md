@@ -12,6 +12,12 @@ Take the absolute value of the input
 
 This command can be used with GPU.
 
+## angle
+
+Take the angle of the complex input
+
+This command can be used with GPU.
+
 ## add
 
 Elementwise sum, the output data-type will be the same as that of the data entering in the in_uid.
@@ -372,13 +378,27 @@ Take the real value of the input
 
 This command can be used with GPU.
 
+## roll
+
+Rolls the data along the specified axis, using numpy.roll().
+
+`axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
+
+default : 1
+
+`window_length` : The length of a filter window in samples
+
+default : 1
+
+This command can be used with GPU.
+
 ## running_mean
 
 A 1D running mean averaging filter, using the extra_numpy.running_mean().
 
 `window_length` : The length of a filter window in samples
 
-default : 5
+default : 1
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
@@ -436,6 +456,16 @@ Put the current result on the GPU and perform subsequent steps there. If no GPU 
 
 This command can be used with GPU.
 
+## unwrap
+
+Unwrap angles in the selected axis direction using numpy.unwrap
+
+`axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
+
+default : -1
+
+This command can be used with GPU.
+
 ## up_wave
 
 Calculate the up-going waves using extra_numpy.up_wave(). Note that the data should be 2D FFTd before this command and are returned as complex values.
@@ -477,6 +507,16 @@ default : 5
 `noisePower` : The noise power in the Wiener filter
 
 default : None
+
+This command cannot be used with GPU.
+
+## write_npy
+
+Write the current state of the processed data to the npy format.
+
+`directory_out` : The subdirectory where results will be written
+
+default : NONE
 
 This command cannot be used with GPU.
 
