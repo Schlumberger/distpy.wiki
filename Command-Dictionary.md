@@ -90,7 +90,7 @@ This command cannot be used with GPU.
 
 ## clip
 
-Clip the data so that all subsequent operations operate on a small window.
+Clip the data so that all subsequent operations operate on a small window. If directory_out is specified the new axes will also be created in the storage directory
 
 `xaxis` : A numpy vector of distances along the fibre
 
@@ -116,6 +116,14 @@ default : None
 
 default : None
 
+`directory_out` : The subdirectory where results will be written
+
+default : NONE
+
+`double_ended` : For handling double-ended fibre [-1=single-ended, 0=start-of-fibre half, 1=end-of-fibre half
+
+default : -1
+
 This command can be used with GPU.
 
 ## conj
@@ -123,6 +131,34 @@ This command can be used with GPU.
 Take the complex conjugate value of the input
 
 This command can be used with GPU.
+
+## convolve
+
+Convolves the supplied filter with the data.
+
+`coeffs` : Filter coefficients
+
+default : [[1, 0, -1], [2, 0, -2], [1, 0, -1]]
+
+`mode` : Filter edge handling, see the scipy.ndimage documentation.
+
+default : constant
+
+This command cannot be used with GPU.
+
+## correlate
+
+Correlates the supplied filter with the data.
+
+`coeffs` : Filter coefficients
+
+default : [[0, 0, 1], [0, 1, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]]
+
+`mode` : Filter edge handling, see the scipy.ndimage documentation.
+
+default : constant
+
+This command cannot be used with GPU.
 
 ## count_peaks
 
@@ -137,6 +173,20 @@ default : 50
 default : 200
 
 This command cannot be used with GPU.
+
+## data_load
+
+Load a npy format file.
+
+`directory_out` : The subdirectory where results will be written
+
+default : NONE
+
+`filename` : A filename for read or write operations
+
+default : NONE
+
+This command can be used with GPU.
 
 ## destripe
 
@@ -232,13 +282,27 @@ default : -1
 
 This command cannot be used with GPU.
 
+## gradient
+
+Numercal gradient of the data via central differencing.
+
+`edge_order` : Gradient is calculatd using N-th order accurate differences at the boundaries
+
+default : 1
+
+`axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
+
+default : 0
+
+This command cannot be used with GPU.
+
 ## harmonic_mean
 
 Take the harmonic mean of the input using scipy.stats.hmean().
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default : -1
+default : 0
 
 This command cannot be used with GPU.
 
@@ -248,7 +312,7 @@ Compute the Inverse Fast Fourier Transform (IFFT) of the data along the requeste
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default : -1
+default : 0
 
 This command can be used with GPU.
 
@@ -280,7 +344,7 @@ Take the kurtosis of the input using scipy.stats.kurtosis(). Use k statistics to
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default : -1
+default : 0
 
 This command cannot be used with GPU.
 
@@ -322,7 +386,7 @@ Take the mean of the input using numpy.mean().
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default : -1
+default : 0
 
 This command can be used with GPU.
 
@@ -378,6 +442,12 @@ Take the real value of the input
 
 This command can be used with GPU.
 
+## rescale
+
+Rescale the data from 0 to 1
+
+This command can be used with GPU.
+
 ## roll
 
 Rolls the data along the specified axis, using numpy.roll().
@@ -405,6 +475,34 @@ default : 1
 default : 0
 
 This command cannot be used with GPU.
+
+## sobel
+
+Applies a Sobel edge detection filter using signal.ndarray.sobel().
+
+`axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
+
+default : 0
+
+`mode` : Filter edge handling, see the scipy.ndimage documentation.
+
+default : constant
+
+This command cannot be used with GPU.
+
+## soft_threshold
+
+Applies a soft threshold, clipping the values at the given threshold.
+
+`direction` : The direction for applying the threshold, > or <
+
+default : >
+
+`threshold` : An upper or lower limit
+
+default : 0
+
+This command can be used with GPU.
 
 ## sum
 
@@ -518,7 +616,7 @@ Write the current state of the processed data to the npy format.
 
 default : NONE
 
-This command cannot be used with GPU.
+This command can be used with GPU.
 
 ## write_witsml
 
