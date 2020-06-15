@@ -58,6 +58,30 @@ A weighted average focussed on the central trace, equivalent to a very low pass 
 
 This command cannot be used with GPU.
 
+## bounded_select
+
+Return a masks within a pair of bounds on the data (e.g. selecting a cluster from k-means results).
+
+`min_val` : A lower bound
+
+default : 0.0
+
+`max_val` : An upper bound
+
+default : 1.0
+
+This command cannot be used with GPU.
+
+## broaden
+
+Broadening of the local maxima, by extending them in time.
+
+`window_length` : The length of a filter window in samples
+
+default : 5
+
+This command can be used with GPU.
+
 ## butter
 
 Setup a Butterworth filter using scipy.signal.butter() and apply it using scipy.signal.filtfilt()
@@ -222,9 +246,41 @@ default : 1
 
 This command can be used with GPU.
 
+## dip_filter
+
+time-space domain dip filter.
+
+`velocity` : Phase velocity
+
+default : 100
+
+`bandwidth` : Width of the Gaussian ray in pixels
+
+default : 0.1
+
+`shape` : Shape of the filter in pixels e.g. [9,9], both values must be even
+
+default : [9, 9]
+
+This command cannot be used with GPU.
+
 ## down_wave
 
 Calculate the down-going waves using extra_numpy.down_wave(). Note that the data should be 2D FFTd before this command and are returned as complex values.
+
+This command can be used with GPU.
+
+## extract
+
+Extracts a single row or column as a separate dataset
+
+`index` : The index of a row or column in sanmples
+
+default : 0
+
+`axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
+
+default : 1
 
 This command can be used with GPU.
 
@@ -234,7 +290,7 @@ Compute the Fast Fourier Transform (FFT) of the data along the requested axis.
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default : -1
+default : 1
 
 This command can be used with GPU.
 
@@ -278,7 +334,7 @@ Take the geometric mean of the input using scipy.stats.gmean().
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
-default : -1
+default : 1
 
 This command cannot be used with GPU.
 
@@ -305,6 +361,24 @@ Take the harmonic mean of the input using scipy.stats.hmean().
 default : 0
 
 This command cannot be used with GPU.
+
+## hard_threshold
+
+Applies a hard threshold, all values beyond the threshold are replaced with the supplied value.
+
+`direction` : The direction for applying the threshold, > or <
+
+default : >
+
+`threshold` : An upper or lower limit
+
+default : 0
+
+`value` : A single floating point number
+
+default : 0
+
+This command can be used with GPU.
 
 ## ifft
 
@@ -444,13 +518,13 @@ This command can be used with GPU.
 
 ## rescale
 
-Rescale the data from 0 to 1
+Rescale the data from 0 to 1. If an additional data set it suppied, the rescale uses that data for min() and max()
 
 This command can be used with GPU.
 
 ## roll
 
-Rolls the data along the specified axis, using numpy.roll().
+Rolls the data along the specified axis, using numpy.roll(). An array can be passed in through gather_uid
 
 `axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
 
