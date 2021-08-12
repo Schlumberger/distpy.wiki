@@ -170,6 +170,12 @@ default : constant
 
 This command cannot be used with GPU.
 
+## copy
+
+Copy the current data block.To minimize memory footprint we inplace overwrite by default as often as possible. Having an explicity copy step allows data to be duplicated when inplace overwrite doesn't make sense. 
+
+This command cannot be used with GPU.
+
 ## correlate
 
 Correlates the supplied filter with the data.
@@ -212,9 +218,19 @@ default : NONE
 
 This command can be used with GPU.
 
+## deconvolve
+
+deconvolves the data from gather_uids from the data in the in_uid. Assumes we are in the Fourier domain
+
+This command can be used with GPU.
+
 ## destripe
 
 Remove vertical stripes from the data using extra_numpy.destripe().
+
+`axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
+
+default : -1
 
 This command can be used with GPU.
 
@@ -272,7 +288,7 @@ This command can be used with GPU.
 
 ## extract
 
-Extracts a single row or column as a separate dataset
+Extracts a single row (axis=0) or column (axis=1) at the specified index, as a separate dataset
 
 `index` : The index of a row or column in sanmples
 
@@ -661,6 +677,16 @@ default : 1400
 `max_velocity` : The maximum phase velocity
 
 default : 1600
+
+This command cannot be used with GPU.
+
+## virtual_cmp
+
+Returns a common midpoint gather based on virtual sources.
+
+`axis` : The axis to apply an operation to, typically in distpy axis=0 for depth and axis=1 for time
+
+default : -1
 
 This command cannot be used with GPU.
 
