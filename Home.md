@@ -41,7 +41,7 @@ The documentation in this Wiki has a prefix-based naming convention:
 
 ## References
 The origin story is captured in 
-[Williams, M.J., J. Le Calvez, T. Cuny, 2019. A cloud approach to processing distributed vibration measurements, 81st EAGE Conference and Exhibition 2019](http://earthdoc.eage.org/publication/publicationdetails/?publication=97783)
+[Williams, M.J., J. Le Calvez, T. Cuny, 2019. A cloud approach to processing distributed vibration measurements, 81st EAGE Conference and Exhibition 2019](https://www.earthdoc.org/content/papers/10.3997/2214-4609.201900769)
 
 Examples of papers where **distpy** was used to support the DAS processing:
 
