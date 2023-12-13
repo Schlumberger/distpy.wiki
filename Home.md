@@ -49,4 +49,4 @@ Examples of papers where **distpy** was used to support the DAS processing:
 
 [Kortukov D., M. Williams, 2019. Fast-loop quantitative analysis of proppant distribution among perforation clusters, SPE-195219-MS.](https://onepetro.org/conference-paper/SPE-195219-MS)
 
-[G. K. Ekechukwu, J. Sharma, M. J. Williams, A novel velocity band energy workflow for fiber-optic DAS interpretation and multiphase flow characterization](https://www.nature.com/articles/s41598-023-42211-0), Nature Scientific Reports volume 13, Article number: 15142 (2023)
+[G. K. Ekechukwu, J. Sharma, M. J. Williams, A novel velocity band energy workflow for fiber-optic DAS interpretation and multiphase flow characterization, Nature Scientific Reports volume 13, Article number: 15142 (2023)](https://www.nature.com/articles/s41598-023-42211-0)
